@@ -1,0 +1,1855 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CRAFTOPIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Space+Grotesk:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+
+<meta property="og:title" content="CRAFTOPIA — AYOO BERIKAN MASUKAN KALIAN">
+<meta property="og:description" content="Platform evaluasi kegiatan Classmeet. Berikan masukan dan apresiasi terbaikmu!">
+<meta property="og:image" content="https://res.cloudinary.com/itxubfqn/image/upload/v1797752052/m1sfgps3o1h1wul9oslk.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://delegation-construction-recorders-delivery.trycloudflare.com">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CRAFTOPIA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CRAFTOPIA — AYOO BERIKAN MASUKAN KALIAN">
+<meta name="twitter:description" content="Platform evaluasi kegiatan Classmeet. Berikan masukan dan apresiasi terbaikmu!">
+<meta name="twitter:image" content="https://res.cloudinary.com/itxubfqn/image/upload/v1797752052/m1sfgps3o1h1wul9oslk.png">
+<link rel="icon" type="image/png" href="https://res.cloudinary.com/itxubfqn/image/upload/v1797752270/zhbtijsckqheackohhcv.png">
+<link rel="apple-touch-icon" href="https://res.cloudinary.com/itxubfqn/image/upload/v1797752270/zhbtijsckqheackohhcv.png">
+<meta name="theme-color" content="#5cae3d">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+:root{--grass:#5cae3d;--grass-light:#7ed957;--grass-dark:#3a7a26;--gold:#ffd700;--gold-light:#fff6b0;--gold-dark:#b8860b;--red:#c0392b;--green:#4caf50;--diamond:#4dd0e1;--wood:#b8873f;--wood-dark:#7a5a2a;--plank:#c8a165;--plank-dark:#8a6f3d;--plank-light:#e6c88f}
+html,body{height:100%;overflow-x:hidden}
+body{font-family:'VT323',monospace;font-size:20px;color:#fff;background:#1a1a2e;background-image:linear-gradient(180deg,#4a90d9 0%,#6bb6ff 20%,#87ceeb 45%,#b0e0e6 65%,#c8e6a0 80%,#7fb069 100%);background-size:100% 100%;background-attachment:fixed;min-height:100vh;image-rendering:pixelated}
+body.admin-mode{background:#f5f5f0!important;background-image:none!important;font-family:'Space Grotesk',sans-serif;color:#111;font-size:16px}
+
+.mi{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-feature-settings:'liga';-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;vertical-align:middle}
+
+.cloud{position:fixed;background:rgba(255,255,255,0.85);height:20px;z-index:0;pointer-events:none;box-shadow:-10px 0 0 0 rgba(255,255,255,0.85),20px -6px 0 0 rgba(255,255,255,0.85),45px 0 0 0 rgba(255,255,255,0.85),70px 8px 0 0 rgba(255,255,255,0.85);animation:drift linear infinite}
+.cloud-1{top:50px;left:-200px;width:60px;animation-duration:90s}
+.cloud-2{top:140px;left:-250px;width:80px;animation-duration:110s;animation-delay:-30s}
+.cloud-3{top:90px;left:-180px;width:50px;animation-duration:75s;animation-delay:-55s}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 400px))}}
+body.admin-mode .cloud{display:none}
+
+.sidebar-toggle{position:fixed;top:16px;left:16px;width:52px;height:52px;background:#2d2d2d;border:3px solid #000;box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #000,0 4px 0 rgba(0,0,0,0.5);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;z-index:1500;transition:transform 0.1s;font-family:'Press Start 2P',monospace}
+.sidebar-toggle:active{transform:translateY(2px)}
+body.admin-mode .sidebar-toggle{background:#fff;color:#111;border-color:#000;box-shadow:4px 4px 0 #000;font-family:'Space Grotesk',sans-serif;font-weight:700}
+
+.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2000;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.sidebar-overlay.open{opacity:1;pointer-events:auto}
+
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:280px;background:#2d2d2d;border-right:3px solid #000;box-shadow:6px 0 0 rgba(0,0,0,0.5);z-index:2100;transform:translateX(-100%);transition:transform 0.3s cubic-bezier(.5,1.5,.5,1);overflow-y:auto;padding:20px 16px;color:#fff}
+.sidebar.open{transform:translateX(0)}
+body.admin-mode .sidebar{background:#fff;color:#111;border-right:3px solid #000;box-shadow:6px 0 0 #000;font-family:'Space Grotesk',sans-serif}
+
+.sidebar-title{font-family:'Press Start 2P',monospace;font-size:12px;color:var(--gold);text-shadow:2px 2px 0 rgba(0,0,0,0.7);margin-bottom:24px;padding-bottom:16px;border-bottom:2px dashed #555;letter-spacing:2px;line-height:1.6;display:flex;align-items:center;gap:10px}
+body.admin-mode .sidebar-title{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:3px;color:#111;text-shadow:none;border-bottom:3px solid #000;padding-bottom:12px}
+
+.sidebar-section-title{font-family:'Press Start 2P',monospace;font-size:8px;color:#888;text-shadow:1px 1px 0 #000;margin:20px 0 10px;letter-spacing:1px}
+body.admin-mode .sidebar-section-title{font-family:'JetBrains Mono',monospace;font-size:11px;color:#666;text-transform:uppercase;letter-spacing:1px;margin:20px 0 10px}
+
+.sidebar-item{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:8px;background:#3d3d3d;border:3px solid #000;box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #1a1a1a,0 4px 0 rgba(0,0,0,0.5);cursor:pointer;transition:all 0.1s;color:#fff;font-family:'Press Start 2P',monospace;font-size:9px;letter-spacing:1px;text-shadow:2px 2px 0 rgba(0,0,0,0.6);text-align:left}
+.sidebar-item:hover{background:#555;transform:translateY(-2px)}
+.sidebar-item:active{transform:translateY(2px);box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #1a1a1a,0 1px 0 rgba(0,0,0,0.5)}
+.sidebar-item.active{background:var(--grass);box-shadow:inset 2px 2px 0 #a8f28f,inset -2px -2px 0 #1e4a12,0 4px 0 rgba(0,0,0,0.5)}
+.sidebar-item .mi{font-size:22px;flex-shrink:0}
+.sidebar-item .label{flex:1;line-height:1.4}
+
+body.admin-mode .sidebar-item{background:#fff;color:#111;border:2px solid #000;box-shadow:3px 3px 0 #000;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px;text-shadow:none;padding:12px 14px}
+body.admin-mode .sidebar-item:hover{background:#eee}
+body.admin-mode .sidebar-item.active{background:#ff4d00;color:#fff;border-color:#ff4d00;box-shadow:3px 3px 0 #000}
+body.admin-mode .sidebar-item .mi{font-size:18px}
+
+.sidebar-close{position:absolute;top:16px;right:16px;width:32px;height:32px;background:#c0392b;border:2px solid #000;color:#fff;cursor:pointer;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sidebar-close:hover{background:#a03020}
+
+#app{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:16px 14px;min-height:100vh}
+body.admin-mode #app{padding:0;max-width:100%;min-height:100vh}
+
+.header{text-align:center;margin-bottom:18px;padding:8px}
+.header .logo-cube{display:inline-block;width:48px;height:48px;margin-bottom:8px;background:#5cae3d;border:3px solid #000;box-shadow:inset 4px 4px 0 #7ed957,inset -4px -4px 0 #2d5a1a,0 4px 0 rgba(0,0,0,0.4);position:relative;transform:rotate(-3deg);animation:float 3s ease-in-out infinite alternate}
+.header .logo-cube::before{content:'';position:absolute;inset:12px;background:#4a8f30;border:2px solid #1e4a12}
+@keyframes float{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-6px) rotate(3deg)}}
+.header h1{font-family:'Press Start 2P',monospace;font-size:22px;color:var(--gold);text-shadow:3px 3px 0 var(--gold-dark),3px 3px 0 rgba(0,0,0,0.5),5px 5px 0 rgba(0,0,0,0.35);line-height:1.4;margin-bottom:6px;letter-spacing:2px}
+.header .tagline{font-family:'Press Start 2P',monospace;font-size:7px;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,0.7);letter-spacing:2px}
+
+.villager{position:fixed;bottom:20px;left:16px;z-index:10;width:90px;height:auto;image-rendering:pixelated;pointer-events:none;animation:villager-bob 2s ease-in-out infinite alternate;filter:drop-shadow(0 4px 0 rgba(0,0,0,0.4))}
+@keyframes villager-bob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+body.admin-mode .villager{display:none}
+
+.panel{background-color:#c6c6c6;background-image:linear-gradient(180deg,#ebebeb 0%,#c6c6c6 30%,#a8a8a8 100%);border:4px solid #000;box-shadow:inset 3px 3px 0 #fff,inset -3px -3px 0 #555,inset 6px 6px 0 #d9d9d9,inset -6px -6px 0 #8b8b8b,0 6px 0 rgba(0,0,0,0.4),0 10px 20px rgba(0,0,0,0.25);padding:18px 16px;margin-bottom:16px;position:relative;image-rendering:pixelated}
+.panel-dark{background-color:#2d2d2d;background-image:linear-gradient(180deg,#3f3f3f 0%,#2d2d2d 40%,#1d1d1d 100%);border:4px solid #000;box-shadow:inset 3px 3px 0 #5a5a5a,inset -3px -3px 0 #000,0 6px 0 rgba(0,0,0,0.5);padding:18px 16px;margin-bottom:16px}
+.panel-grass{background-color:var(--grass);background-image:linear-gradient(180deg,#7ed957 0%,#5cae3d 45%,#3a7a26 100%);border:4px solid #000;box-shadow:inset 3px 3px 0 #a8f28f,inset -3px -3px 0 #1e4a12,0 6px 0 rgba(0,0,0,0.5);padding:18px 16px;margin-bottom:16px}
+.panel-title{font-family:'Press Start 2P',monospace;font-size:11px;color:#3d3d3d;text-shadow:1px 1px 0 #fff;margin-bottom:14px;text-align:center;letter-spacing:1px;line-height:1.5;display:flex;align-items:center;justify-content:center;gap:8px}
+.panel-dark .panel-title{color:var(--gold);text-shadow:2px 2px 0 rgba(0,0,0,0.8)}
+.panel-grass .panel-title{color:#fff;text-shadow:2px 2px 0 #1e4a12}
+.panel-title .mi{font-size:20px}
+
+.btn-mc{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:'Press Start 2P',monospace;font-size:10px;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,0.5);padding:14px 18px;background-color:#5cae3d;background-image:linear-gradient(180deg,#7ed957 0%,#5cae3d 45%,#3a7a26 100%);border:3px solid #000;box-shadow:inset 2px 2px 0 #a8f28f,inset -2px -2px 0 #1e4a12,0 4px 0 rgba(0,0,0,0.6);cursor:pointer;transition:transform 0.05s,box-shadow 0.05s;letter-spacing:1px;text-align:center;image-rendering:pixelated;width:100%;position:relative;line-height:1.6}
+.btn-mc:hover:not(:disabled){filter:brightness(1.08)}
+.btn-mc:active:not(:disabled){transform:translateY(3px);box-shadow:inset 2px 2px 0 #a8f28f,inset -2px -2px 0 #1e4a12,0 1px 0 rgba(0,0,0,0.6)}
+.btn-mc:disabled{opacity:0.55;cursor:not-allowed;transform:none}
+.btn-mc .mi{font-size:18px}
+.btn-mc.btn-stone{background-color:#808080;background-image:linear-gradient(180deg,#a8a8a8 0%,#808080 45%,#4d4d4d 100%);box-shadow:inset 2px 2px 0 #c6c6c6,inset -2px -2px 0 #2d2d2d,0 4px 0 rgba(0,0,0,0.6)}
+.btn-mc.btn-gold{background-color:#d4a017;background-image:linear-gradient(180deg,#ffd700 0%,#d4a017 45%,#8a6a0a 100%);color:#2a2a2a;text-shadow:1px 1px 0 rgba(255,255,255,0.4);box-shadow:inset 2px 2px 0 #fff6b0,inset -2px -2px 0 #5a4400,0 4px 0 rgba(0,0,0,0.6)}
+.btn-mc.btn-red{background-color:#c0392b;background-image:linear-gradient(180deg,#e74c3c 0%,#c0392b 45%,#7a2016 100%);box-shadow:inset 2px 2px 0 #ff8a80,inset -2px -2px 0 #4a1010,0 4px 0 rgba(0,0,0,0.6)}
+
+.input-mc{width:100%;font-family:'VT323',monospace;font-size:22px;padding:12px 14px;background-color:#1a1a1a;color:#fff;border:3px solid #000;box-shadow:inset 2px 2px 0 #000,inset -2px -2px 0 #444,0 0 0 1px #666;outline:none;letter-spacing:1px}
+.input-mc:focus{border-color:var(--diamond);box-shadow:inset 2px 2px 0 #000,inset -2px -2px 0 #444,0 0 0 1px var(--diamond),0 0 12px var(--diamond)}
+.input-mc::placeholder{color:#555}
+.input-mc[readonly]{background-color:#2d2d2d;color:#888;cursor:not-allowed}
+.label-mc{display:block;font-family:'Press Start 2P',monospace;font-size:8px;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,0.7);margin-bottom:8px;letter-spacing:1px;line-height:1.4}
+
+.autocomplete-wrap{position:relative}
+.autocomplete-list{position:absolute;top:100%;left:0;right:0;background:#2d2d2d;border:3px solid #000;border-top:none;z-index:100;max-height:240px;overflow-y:auto;box-shadow:0 6px 0 rgba(0,0,0,0.5)}
+.autocomplete-item{padding:14px;font-size:20px;color:#fff;cursor:pointer;border-bottom:1px solid #444;transition:background 0.1s;letter-spacing:1px}
+.autocomplete-item:hover,.autocomplete-item.active{background:var(--diamond);color:#000}
+.autocomplete-item:last-child{border-bottom:none}
+.autocomplete-item .item-rombel{display:block;font-size:14px;color:#8fb356;margin-top:4px;letter-spacing:0.5px}
+.autocomplete-item:hover .item-rombel,.autocomplete-item.active .item-rombel{color:#0d3a3a}
+
+.rating-wrap{padding-bottom:26px;margin-bottom:12px}
+.rating-row{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.rating-btn{width:56px;height:56px;background:#3d3d3d;border:3px solid #000;box-shadow:inset 2px 2px 0 #666,inset -2px -2px 0 #1a1a1a,0 3px 0 rgba(0,0,0,0.5);cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:'Press Start 2P',monospace;font-size:16px;color:#888;transition:all 0.1s;position:relative}
+.rating-btn:hover{background:#555}
+.rating-btn.active{background:var(--gold);color:#2a2a2a;box-shadow:inset 2px 2px 0 #fff6b0,inset -2px -2px 0 #8a6a0a,0 3px 0 rgba(0,0,0,0.5);transform:translateY(-2px)}
+.rating-btn.active::after{content:'★';position:absolute;top:-8px;right:-8px;font-size:10px;color:#fff;text-shadow:1px 1px 0 #000}
+.rating-btn .rating-label{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-family:'Press Start 2P',monospace;font-size:6px;color:#fff;text-shadow:1px 1px 0 #000;white-space:nowrap;opacity:0;transition:opacity 0.2s;pointer-events:none}
+.rating-btn.active .rating-label,.rating-btn:hover .rating-label{opacity:1}
+
+.inv-section{background:#1a1a1a;border:3px solid #000;box-shadow:inset 2px 2px 0 #000,inset -2px -2px 0 #444;padding:14px 12px;margin-bottom:14px;position:relative}
+.inv-section-title{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:2px dashed #444}
+.inv-icon{width:40px;height:40px;image-rendering:pixelated;background-color:#3d3d3d;border:2px solid #000;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:inset 1px 1px 0 #666,inset -1px -1px 0 #1a1a1a;color:#fff}
+.inv-icon .mi{font-size:22px}
+.inv-icon.futsal{background:#8fb356}
+.inv-icon.noc{background:#4a90d9}
+.inv-icon.esport{background:#9b59b6}
+.inv-icon.watersocks{background:#2980b9}
+.inv-icon.apresiasi{background:#e91e63}
+.inv-section-title h3{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--gold);text-shadow:2px 2px 0 rgba(0,0,0,0.8);line-height:1.6;letter-spacing:1px}
+.inv-section textarea,.inv-section input[type="text"]{width:100%;font-family:'VT323',monospace;font-size:20px;padding:10px 12px;background:#0d0d0d;color:#fff;border:2px solid #000;box-shadow:inset 2px 2px 0 #000,inset -2px -2px 0 #333;outline:none;resize:vertical;min-height:68px;letter-spacing:0.5px}
+.inv-section textarea:focus,.inv-section input[type="text"]:focus{border-color:var(--diamond);box-shadow:inset 2px 2px 0 #000,inset -2px -2px 0 #333,0 0 8px var(--diamond)}
+.inv-section textarea::placeholder{color:#555}
+
+.banner{width:100%;height:140px;border:4px solid #000;box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #000,0 6px 0 rgba(0,0,0,0.4);background:#1a1a2e;background-size:cover;background-position:center;overflow:hidden;position:relative;margin-bottom:16px;image-rendering:pixelated;transition:background-image 0.6s ease-in-out}
+.banner::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,0.75));pointer-events:none}
+.banner::after{content:'';position:absolute;inset:0;border:2px solid rgba(255,255,255,0.15);pointer-events:none}
+.banner-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Press Start 2P',monospace;font-size:10px;color:#666;text-align:center;padding:20px;letter-spacing:1px;line-height:2}
+.banner-placeholder .mi{font-size:44px;margin-bottom:10px;opacity:0.5}
+
+.steps{display:flex;justify-content:center;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#3d3d3d;border:2px solid #000;font-family:'Press Start 2P',monospace;font-size:7px;color:#888;text-shadow:1px 1px 0 #000;letter-spacing:1px;box-shadow:inset 1px 1px 0 #555,inset -1px -1px 0 #1a1a1a;transition:all 0.2s}
+.step.active{background:var(--grass);color:#fff;box-shadow:inset 1px 1px 0 #a8f28f,inset -1px -1px 0 #1e4a12;transform:translateY(-2px)}
+.step.done{background:var(--gold-dark);color:#fff;box-shadow:inset 1px 1px 0 #fff6b0,inset -1px -1px 0 #5a4400}
+.step .step-num{font-size:9px}
+
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-150px);background:#2d2d2d;color:#fff;padding:14px 20px;border:3px solid #000;box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #000,0 4px 0 rgba(0,0,0,0.5);font-size:18px;z-index:3500;transition:transform 0.35s cubic-bezier(.5,1.5,.5,1);max-width:90%;text-align:center;letter-spacing:0.5px;line-height:1.4;font-family:'VT323',monospace}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.success{border-color:var(--green)}
+.toast.error{border-color:var(--red)}
+.toast.info{border-color:var(--diamond)}
+body.admin-mode .toast{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:1px;border-width:3px;box-shadow:4px 4px 0 #000}
+
+/* ============================================================
+   POPUP SERVER OFF
+   ============================================================ */
+#serverOffOverlay{position:fixed;inset:0;background:rgba(20,0,0,0.85);z-index:5000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.4s}
+#serverOffOverlay.show{opacity:1;pointer-events:auto}
+.server-off-box{background:#2d1414;background-image:linear-gradient(180deg,#4a1a1a 0%,#2d1414 60%,#1a0808 100%);border:5px solid #000;box-shadow:inset 3px 3px 0 #7a2a2a,inset -3px -3px 0 #0d0000,0 8px 0 rgba(0,0,0,0.6),0 0 60px rgba(255,0,0,0.4);padding:32px 24px;max-width:420px;width:100%;text-align:center;font-family:'VT323',monospace;animation:serverOffPulse 2s ease-in-out infinite}
+@keyframes serverOffPulse{0%,100%{box-shadow:inset 3px 3px 0 #7a2a2a,inset -3px -3px 0 #0d0000,0 8px 0 rgba(0,0,0,0.6),0 0 60px rgba(255,0,0,0.4)}50%{box-shadow:inset 3px 3px 0 #7a2a2a,inset -3px -3px 0 #0d0000,0 8px 0 rgba(0,0,0,0.6),0 0 90px rgba(255,0,0,0.7)}}
+.server-off-icon{font-size:72px;color:#ff4d00;margin-bottom:16px;line-height:1;animation:serverOffShake 1.5s ease-in-out infinite;display:inline-block;text-shadow:0 0 20px rgba(255,77,0,0.7)}
+.server-off-icon .mi{font-size:80px}
+@keyframes serverOffShake{0%,100%{transform:rotate(0deg) scale(1)}25%{transform:rotate(-6deg) scale(1.05)}75%{transform:rotate(6deg) scale(1.05)}}
+.server-off-title{font-family:'Press Start 2P',monospace;font-size:18px;color:#ff4d00;text-shadow:2px 2px 0 #7a0000,3px 3px 0 rgba(0,0,0,0.7);letter-spacing:2px;line-height:1.6;margin-bottom:14px;animation:serverOffBlink 1.5s ease-in-out infinite}
+@keyframes serverOffBlink{0%,100%{opacity:1}50%{opacity:0.7}}
+.server-off-body{font-size:20px;color:#fff;text-shadow:1px 1px 0 #000;line-height:1.5;margin-bottom:20px;letter-spacing:0.5px}
+.server-off-body strong{color:var(--gold)}
+.server-off-hint{font-family:'JetBrains Mono',monospace;font-size:12px;color:#aaa;text-transform:uppercase;letter-spacing:1px;line-height:1.6;padding:12px;background:rgba(0,0,0,0.4);border:2px dashed #7a2a2a;margin-bottom:16px}
+.server-off-btn{font-family:'Press Start 2P',monospace;font-size:11px;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,0.5);padding:14px 20px;background-color:#c0392b;background-image:linear-gradient(180deg,#e74c3c 0%,#c0392b 45%,#7a2016 100%);border:3px solid #000;box-shadow:inset 2px 2px 0 #ff8a80,inset -2px -2px 0 #4a1010,0 4px 0 rgba(0,0,0,0.6);cursor:pointer;letter-spacing:1px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform 0.05s}
+.server-off-btn:hover{filter:brightness(1.1)}
+.server-off-btn:active{transform:translateY(3px);box-shadow:inset 2px 2px 0 #ff8a80,inset -2px -2px 0 #4a1010,0 1px 0 rgba(0,0,0,0.6)}
+.server-off-btn .mi{font-size:18px}
+.server-off-auto{margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:1px}
+.server-off-auto span{color:var(--gold);font-weight:700}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:3000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.25s}
+.modal-overlay.show{opacity:1;pointer-events:auto}
+.modal-mc{background:#c6c6c6;background-image:linear-gradient(180deg,#ebebeb 0%,#c6c6c6 30%,#a8a8a8 100%);border:4px solid #000;box-shadow:inset 3px 3px 0 #fff,inset -3px -3px 0 #555,inset 6px 6px 0 #d9d9d9,inset -6px -6px 0 #8b8b8b,0 8px 0 rgba(0,0,0,0.6),0 12px 30px rgba(0,0,0,0.4);padding:24px;max-width:420px;width:100%;transform:scale(0.9);transition:transform 0.25s cubic-bezier(.5,1.5,.5,1);font-family:'VT323',monospace}
+.modal-overlay.show .modal-mc{transform:scale(1)}
+body.admin-mode .modal-mc{background:#fff;background-image:none;border:3px solid #000;box-shadow:6px 6px 0 #000;font-family:'Space Grotesk',sans-serif}
+.modal-mc-icon{font-size:56px;text-align:center;margin-bottom:16px;line-height:1;color:#2a2a2a}
+body.admin-mode .modal-mc-icon{color:#111}
+.modal-mc-title{font-family:'Press Start 2P',monospace;font-size:14px;color:#2a2a2a;text-shadow:1px 1px 0 #fff;text-align:center;margin-bottom:14px;letter-spacing:1px;line-height:1.5}
+body.admin-mode .modal-mc-title{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:2px;text-shadow:none;color:#111;text-align:left}
+.modal-mc-body{font-size:20px;color:#2a2a2a;text-align:center;margin-bottom:20px;line-height:1.4;letter-spacing:0.5px}
+body.admin-mode .modal-mc-body{font-size:14px;text-align:left;line-height:1.6;color:#333}
+.modal-mc-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.modal-mc-actions .btn-mc{width:auto;min-width:110px;flex:1;padding:12px 16px;font-size:9px}
+body.admin-mode .modal-mc-actions .btn-brutal-modal{flex:1;min-width:100px;padding:12px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;border:3px solid #000;box-shadow:4px 4px 0 #000;cursor:pointer;text-align:center}
+body.admin-mode .modal-mc-actions .btn-brutal-modal.yes{background:#ff4d00;color:#fff}
+body.admin-mode .modal-mc-actions .btn-brutal-modal.no{background:#fff;color:#111}
+
+#loading{position:fixed;inset:0;background:#1a1a2e;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2000;transition:opacity 0.5s;padding:20px}
+#loading.hide{opacity:0;pointer-events:none}
+#loading .loading-title{font-family:'Press Start 2P',monospace;font-size:20px;color:var(--gold);text-shadow:3px 3px 0 var(--gold-dark),3px 3px 0 rgba(0,0,0,0.5);margin-bottom:40px;text-align:center;line-height:1.6;letter-spacing:2px}
+#loading .loading-bar{width:260px;max-width:80vw;height:24px;background:#3d3d3d;border:3px solid #000;box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #1a1a1a;position:relative;overflow:hidden}
+#loading .loading-bar-fill{height:100%;background:linear-gradient(90deg,#7ed957,#5cae3d);width:0%;animation:loadfill 1.6s ease-out forwards;box-shadow:inset 0 2px 0 #a8f28f}
+@keyframes loadfill{0%{width:0%}50%{width:70%}100%{width:100%}}
+#loading .loading-text{margin-top:24px;font-size:18px;color:#aaa;letter-spacing:1px}
+
+.success-screen{text-align:center;padding:30px 20px}
+.success-screen .big-icon{font-size:80px;margin-bottom:20px;display:inline-block;animation:bounce 1s ease-in-out infinite alternate;filter:drop-shadow(0 6px 0 rgba(0,0,0,0.5));color:var(--gold)}
+.success-screen .big-icon .mi{font-size:80px}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-12px)}}
+.success-screen h2{font-family:'Press Start 2P',monospace;font-size:16px;color:var(--gold);text-shadow:3px 3px 0 rgba(0,0,0,0.7);margin-bottom:16px;line-height:1.6;letter-spacing:1px}
+.success-screen p{font-size:20px;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,0.5);margin-bottom:20px;line-height:1.4}
+
+.footer{text-align:center;padding:20px 10px 10px;font-family:'Press Start 2P',monospace;font-size:8px;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,0.6);letter-spacing:1px;line-height:2.2}
+.footer .credit{display:inline-block;margin-top:8px;padding:8px 14px;background:rgba(0,0,0,0.5);border:2px solid #000;font-size:9px;color:var(--gold);text-shadow:1px 1px 0 rgba(0,0,0,0.8);letter-spacing:1px;text-decoration:none;cursor:pointer;transition:all 0.15s}
+.footer .credit:hover{background:var(--gold);color:#000;text-shadow:none;transform:translateY(-2px)}
+.footer .osis{display:inline-block;margin-top:6px;padding:6px 12px;background:rgba(0,0,0,0.5);border:2px solid #000;font-size:9px;color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,0.8);letter-spacing:1px}
+body.admin-mode .footer{color:#666;text-shadow:none;font-family:'Space Grotesk',sans-serif}
+body.admin-mode .footer .credit,body.admin-mode .footer .osis{color:#666;background:transparent;border-color:#ccc;text-shadow:none}
+
+.hidden{display:none!important}
+.offline-banner{background:var(--red);background-image:linear-gradient(180deg,#e74c3c 0%,#c0392b 45%,#7a2016 100%);border:3px solid #000;box-shadow:inset 2px 2px 0 #ff8a80,inset -2px -2px 0 #4a1010,0 4px 0 rgba(0,0,0,0.5);padding:12px 14px;margin-bottom:14px;font-family:'Press Start 2P',monospace;font-size:8px;color:#fff;text-shadow:1px 1px 0 #000;text-align:center;line-height:1.6;letter-spacing:0.5px;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.85}}
+
+.sound-toggle{position:fixed;bottom:16px;right:16px;width:44px;height:44px;background:#2d2d2d;border:3px solid #000;box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #000,0 4px 0 rgba(0,0,0,0.5);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;z-index:1500;transition:transform 0.1s}
+.sound-toggle:active{transform:translateY(2px)}
+.sound-toggle.muted{opacity:0.5}
+body.admin-mode .sound-toggle{display:none}
+
+.admin-container{padding:20px;max-width:1400px;margin:0 auto}
+.admin-header{padding:24px 20px;border-bottom:3px solid #000;background:#fff;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.admin-header h1{font-size:28px;font-weight:700;text-transform:uppercase;letter-spacing:3px;line-height:1.2}
+.admin-header .badge{font-family:'JetBrains Mono',monospace;font-size:12px;background:#111;color:#fff;padding:6px 12px;letter-spacing:1px}
+
+.brutal-panel{background:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;padding:20px;margin-bottom:20px}
+.brutal-panel-title{font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:16px;padding-bottom:10px;border-bottom:3px solid #000;display:flex;align-items:center;gap:8px}
+.brutal-btn{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px;padding:12px 18px;background:#ff4d00;color:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;cursor:pointer;transition:transform 0.05s,box-shadow 0.05s;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.brutal-btn:hover{background:#e04400}
+.brutal-btn:active{transform:translate(4px,4px);box-shadow:0 0 0 #000}
+.brutal-btn.black{background:#111;color:#fff}
+.brutal-btn.black:hover{background:#333}
+.brutal-btn.cyan{background:#00d4ff;color:#000}
+.brutal-btn.cyan:hover{background:#00b8e0}
+.brutal-btn.danger{background:#c0392b;color:#fff}
+.brutal-btn.danger:hover{background:#a03020}
+.brutal-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none}
+.brutal-btn.full{width:100%}
+.brutal-btn.green{background:#27ae60;color:#fff}
+.brutal-btn.green:hover{background:#229954}
+.brutal-btn .mi{font-size:18px}
+
+.brutal-input{width:100%;font-family:'JetBrains Mono',monospace;font-size:14px;padding:12px;background:#fff;border:3px solid #000;box-shadow:inset 3px 3px 0 rgba(0,0,0,0.1);outline:none}
+.brutal-input:focus{border-color:#ff4d00;box-shadow:inset 3px 3px 0 rgba(255,77,0,0.15)}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:20px}
+.stat-card{background:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:18px}
+.stat-card .label{font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#666;margin-bottom:8px}
+.stat-card .value{font-size:36px;font-weight:700;line-height:1}
+.stat-card.accent{background:#ff4d00;color:#fff}
+.stat-card.accent .label{color:rgba(255,255,255,0.8)}
+
+.chart-container{margin-top:16px}
+.category-block{margin-bottom:32px;padding:16px;background:#fafaf5;border:2px solid #000}
+.category-block h4{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:16px;padding:8px 12px;background:#111;color:#fff;display:inline-block}
+.chart-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.chart-label{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;width:150px;flex-shrink:0;text-transform:uppercase}
+.chart-bar{flex:1;height:36px;background:#e5e5e0;border:2px solid #000;position:relative;overflow:hidden;box-shadow:inset 2px 2px 0 rgba(0,0,0,0.1)}
+.chart-bar-fill{height:100%;background:#ff4d00;transition:width 0.6s ease;position:relative;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700}
+.chart-bar-fill::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 4px,rgba(255,255,255,0.15) 4px,rgba(255,255,255,0.15) 8px);pointer-events:none}
+.chart-bar-fill.r1{background:linear-gradient(180deg,#e74c3c,#c0392b)}
+.chart-bar-fill.r2{background:linear-gradient(180deg,#f39c12,#d68910)}
+.chart-bar-fill.r3{background:linear-gradient(180deg,#3498db,#2874a6)}
+.chart-bar-fill.r4{background:linear-gradient(180deg,#2ecc71,#27ae60)}
+.chart-count{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;min-width:70px;text-align:right;background:#111;color:#fff;padding:4px 10px}
+
+.banner-slot{background:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:16px;margin-bottom:16px;position:relative}
+.banner-slot::before{content:'';position:absolute;top:-3px;left:-3px;right:-3px;height:6px;background:repeating-linear-gradient(90deg,#ff4d00 0,#ff4d00 8px,#000 8px,#000 16px);pointer-events:none}
+.banner-slot-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-top:6px;gap:8px;flex-wrap:wrap}
+.banner-slot-title{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.banner-preview{width:100%;height:140px;background:#eee;border:3px solid #000;margin-bottom:12px;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:#888;font-family:'JetBrains Mono',monospace;font-size:12px;position:relative;box-shadow:inset 2px 2px 0 rgba(0,0,0,0.1)}
+.banner-preview::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 8px,rgba(0,0,0,0.03) 8px,rgba(0,0,0,0.03) 16px);pointer-events:none}
+.banner-preview.has-image::before{display:none}
+.banner-slot input[type="file"]{display:none}
+.banner-actions{display:flex;gap:8px;flex-wrap:wrap}
+.banner-upload-label,.banner-delete-label,.banner-active-label{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;min-width:100px;padding:10px;border:2px solid #000;text-align:center;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1px;box-shadow:3px 3px 0 #000;transition:all 0.1s}
+.banner-upload-label{background:#111;color:#fff}
+.banner-upload-label:hover{background:#ff4d00}
+.banner-upload-label:active{transform:translate(3px,3px);box-shadow:0 0 0 #000}
+.banner-delete-label{background:#fff;color:#c0392b;border-color:#c0392b}
+.banner-delete-label:hover{background:#c0392b;color:#fff}
+.banner-delete-label:active{transform:translate(3px,3px);box-shadow:0 0 0 #000}
+.banner-delete-label.disabled{opacity:0.4;cursor:not-allowed;pointer-events:none}
+.banner-active-label{background:#fff;color:#111}
+.banner-active-label.active{background:#27ae60;color:#fff}
+.banner-active-label:hover{background:#27ae60;color:#fff}
+
+.btn-add-banner{width:100%;padding:18px;border:3px dashed #27ae60;background:#f0fff0;color:#27ae60;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:2px;cursor:pointer;box-shadow:4px 4px 0 #27ae60;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:16px}
+.btn-add-banner:hover{background:#27ae60;color:#fff}
+.btn-add-banner:active{transform:translate(4px,4px);box-shadow:0 0 0 #27ae60}
+.btn-add-banner .mi{font-size:22px}
+
+.board-panel{background-color:var(--plank);background-image:linear-gradient(180deg,rgba(255,255,255,0.15) 0%,transparent 50%,rgba(0,0,0,0.15) 100%),repeating-linear-gradient(90deg,var(--plank) 0,var(--plank) 92px,var(--plank-dark) 92px,var(--plank-dark) 96px),repeating-linear-gradient(0deg,var(--plank-light) 0,var(--plank) 44px,var(--plank-dark) 48px,var(--plank) 52px);border:5px solid #000;box-shadow:inset 3px 3px 0 rgba(255,255,255,0.3),inset -3px -3px 0 rgba(0,0,0,0.4),0 8px 0 rgba(0,0,0,0.5),0 12px 30px rgba(0,0,0,0.3);padding:20px 16px;margin-bottom:16px;position:relative;image-rendering:pixelated;color:#2a1a0a}
+
+.asp-reader{padding:20px;max-width:900px;margin:0 auto}
+.asp-reader .reader-header{background:var(--plank);background-image:linear-gradient(180deg,rgba(255,255,255,0.2) 0%,transparent 50%,rgba(0,0,0,0.2) 100%),repeating-linear-gradient(0deg,var(--plank-light) 0,var(--plank) 44px,var(--plank-dark) 48px,var(--plank) 52px);border:5px solid #000;box-shadow:inset 3px 3px 0 rgba(255,255,255,0.3),inset -3px -3px 0 rgba(0,0,0,0.4),0 6px 0 rgba(0,0,0,0.5);padding:20px;margin-bottom:20px;text-align:center;color:#2a1a0a}
+.asp-reader .reader-header h2{font-family:'Press Start 2P',monospace;font-size:16px;color:#2a1a0a;text-shadow:2px 2px 0 rgba(255,255,255,0.5),3px 3px 0 rgba(0,0,0,0.25);letter-spacing:2px;line-height:1.6;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:10px}
+.asp-reader .reader-header h2 .mi{font-size:24px;color:#2a1a0a}
+.asp-reader .reader-header p{color:#4a2a0a;font-family:'VT323',monospace;font-size:18px;letter-spacing:1px;text-shadow:1px 1px 0 rgba(255,255,255,0.3)}
+
+.asp-reader .reader-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.asp-reader .reader-tab{font-family:'Press Start 2P',monospace;font-size:9px;color:#888;text-shadow:1px 1px 0 #000;padding:12px 16px;background:#2d2d2d;border:3px solid #000;box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #000,0 4px 0 rgba(0,0,0,0.5);cursor:pointer;letter-spacing:1px;transition:all 0.1s;display:inline-flex;align-items:center;gap:8px}
+.asp-reader .reader-tab.active{color:#fff;background:var(--grass);box-shadow:inset 2px 2px 0 #a8f28f,inset -2px -2px 0 #1e4a12,0 4px 0 rgba(0,0,0,0.5)}
+.asp-reader .reader-tab .mi{font-size:16px}
+.asp-reader .reader-tab .tab-count{display:inline-block;padding:2px 8px;background:#000;color:var(--gold);font-size:9px;border:1px solid #000}
+
+.asp-reader .reader-search{margin-bottom:16px}
+.asp-reader .reader-search input{width:100%;font-family:'VT323',monospace;font-size:22px;padding:14px;background:#1a1a1a;color:#fff;border:3px solid #000;box-shadow:inset 2px 2px 0 #000,inset -2px -2px 0 #444;outline:none;letter-spacing:1px}
+.asp-reader .reader-search input:focus{border-color:var(--diamond);box-shadow:inset 2px 2px 0 #000,inset -2px -2px 0 #444,0 0 12px var(--diamond)}
+.asp-reader .reader-search input::placeholder{color:#666}
+
+.asp-reader .reader-list{display:flex;flex-direction:column;gap:12px}
+.asp-reader .reader-item{background:var(--plank);background-image:linear-gradient(180deg,rgba(255,255,255,0.15) 0%,transparent 50%,rgba(0,0,0,0.2) 100%),repeating-linear-gradient(90deg,var(--plank) 0,var(--plank) 96px,var(--plank-dark) 96px,var(--plank-dark) 100px);border:4px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.3),inset -2px -2px 0 rgba(0,0,0,0.4),0 4px 0 rgba(0,0,0,0.5);padding:14px;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;gap:14px;color:#2a1a0a}
+.asp-reader .reader-item:hover{transform:translateY(-3px);box-shadow:inset 2px 2px 0 rgba(255,255,255,0.3),inset -2px -2px 0 rgba(0,0,0,0.4),0 7px 0 rgba(0,0,0,0.5);border-color:#2a1a0a}
+.asp-reader .reader-item.read{opacity:0.85;border-color:#2d6b30}
+.asp-reader .reader-item .avatar{width:48px;height:48px;border:3px solid #000;display:flex;align-items:center;justify-content:center;background:var(--grass);flex-shrink:0;box-shadow:inset 2px 2px 0 #7ed957,inset -2px -2px 0 #3a7a26;color:#fff}
+.asp-reader .reader-item .avatar .mi{font-size:26px}
+.asp-reader .reader-item.read .avatar{background:var(--gold-dark);box-shadow:inset 2px 2px 0 #fff6b0,inset -2px -2px 0 #5a4400}
+.asp-reader .reader-item .info{flex:1;min-width:0}
+.asp-reader .reader-item .name{font-family:'Press Start 2P',monospace;font-size:12px;color:#2a1a0a;text-shadow:1px 1px 0 rgba(255,255,255,0.5);letter-spacing:1px;line-height:1.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.asp-reader .reader-item .meta{font-family:'VT323',monospace;font-size:18px;color:#4a2a0a;margin-top:4px;letter-spacing:0.5px;display:flex;align-items:center;gap:6px}
+.asp-reader .reader-item .meta .mi{font-size:16px}
+.asp-reader .reader-item .badge{font-family:'Press Start 2P',monospace;font-size:8px;padding:8px 10px;background:var(--gold);color:#2a1a0a;border:2px solid #000;letter-spacing:1px;flex-shrink:0;text-shadow:none;box-shadow:inset 1px 1px 0 #fff6b0}
+.asp-reader .reader-item.read .badge{background:var(--grass);color:#fff;box-shadow:inset 1px 1px 0 #a8f28f}
+
+.asp-reader .reader-empty{text-align:center;padding:40px 20px;background:var(--plank);background-image:linear-gradient(180deg,rgba(255,255,255,0.15),rgba(0,0,0,0.15)),repeating-linear-gradient(0deg,var(--plank-light) 0,var(--plank) 44px,var(--plank-dark) 48px,var(--plank) 52px);border:4px solid #000;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.3),inset -2px -2px 0 rgba(0,0,0,0.4);color:#2a1a0a;font-family:'Press Start 2P',monospace;font-size:11px;letter-spacing:1px;line-height:2.2}
+.asp-reader .reader-empty .mi{font-size:48px;display:block;margin-bottom:12px;color:#4a2a0a}
+
+.asp-detail{background:var(--plank);background-image:linear-gradient(180deg,rgba(255,255,255,0.15) 0%,transparent 50%,rgba(0,0,0,0.2) 100%),repeating-linear-gradient(0deg,var(--plank-light) 0,var(--plank) 46px,var(--plank-dark) 50px,var(--plank) 54px);border:5px solid #000;box-shadow:inset 3px 3px 0 rgba(255,255,255,0.3),inset -3px -3px 0 rgba(0,0,0,0.4),0 8px 0 rgba(0,0,0,0.5);padding:24px;margin-bottom:16px;color:#2a1a0a}
+
+.detail-header-block{background:linear-gradient(180deg,#3d2a15,#2a1a0a);border:4px solid #000;box-shadow:inset 3px 3px 0 #6a4a2a,inset -3px -3px 0 #0d0805,0 5px 0 rgba(0,0,0,0.5);padding:20px;margin-bottom:24px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.detail-header-block::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 20px,rgba(255,255,255,0.03) 20px,rgba(255,255,255,0.03) 40px);pointer-events:none}
+.detail-header-avatar{width:72px;height:72px;margin:0 auto 12px;background:var(--gold);border:4px solid #000;box-shadow:inset 3px 3px 0 #fff6b0,inset -3px -3px 0 #8a6a0a,0 4px 0 rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;color:#2a1a0a;position:relative;z-index:1}
+.detail-header-avatar .mi{font-size:40px}
+.detail-name{font-family:'Press Start 2P',monospace;font-size:15px;color:var(--gold);text-shadow:2px 2px 0 var(--gold-dark),2px 2px 0 rgba(0,0,0,0.7);letter-spacing:1.5px;line-height:1.8;margin-bottom:10px;position:relative;z-index:1;word-break:break-word}
+.detail-rombel{font-family:'Press Start 2P',monospace;font-size:10px;color:#fff;text-shadow:2px 2px 0 #000;letter-spacing:1px;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:rgba(0,0,0,0.5);border:2px solid var(--gold);position:relative;z-index:1}
+.detail-rombel .mi{font-size:16px;color:var(--gold)}
+.detail-date{font-family:'VT323',monospace;font-size:16px;color:#aaa;margin-top:10px;letter-spacing:0.5px;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:6px}
+.detail-date .mi{font-size:14px;color:#aaa}
+
+.detail-cat{background:rgba(255,255,255,0.35);border:4px solid #2a1a0a;box-shadow:inset 2px 2px 0 rgba(255,255,255,0.5),inset -2px -2px 0 rgba(0,0,0,0.2),0 4px 0 rgba(0,0,0,0.35);padding:0;margin-bottom:16px;position:relative;overflow:hidden}
+.detail-cat-head{background:linear-gradient(180deg,#3d2a15,#2a1a0a);padding:14px 18px;display:flex;align-items:center;gap:12px;border-bottom:3px solid #000}
+.detail-cat-icon{width:44px;height:44px;background:var(--gold);border:3px solid #000;box-shadow:inset 2px 2px 0 #fff6b0,inset -2px -2px 0 #8a6a0a;display:flex;align-items:center;justify-content:center;color:#2a1a0a;flex-shrink:0}
+.detail-cat-icon .mi{font-size:26px}
+.detail-cat-icon.futsal{background:#8fb356}
+.detail-cat-icon.noc{background:#4a90d9}
+.detail-cat-icon.esport{background:#9b59b6}
+.detail-cat-icon.watersocks{background:#2980b9}
+.detail-cat-icon.apresiasi{background:#e91e63}
+.detail-cat-icon.apresiasi .mi,.detail-cat-icon.noc .mi,.detail-cat-icon.esport .mi,.detail-cat-icon.watersocks .mi{color:#fff}
+.detail-cat-title{font-family:'Press Start 2P',monospace;font-size:11px;color:var(--gold);text-shadow:2px 2px 0 var(--gold-dark),2px 2px 0 rgba(0,0,0,0.7);letter-spacing:1.5px;line-height:1.6;flex:1;word-break:break-word}
+
+.detail-cat-body{padding:16px 18px}
+
+.detail-rating-block{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap;padding:12px 14px;background:rgba(0,0,0,0.15);border:2px dashed rgba(0,0,0,0.4)}
+.detail-stars{font-size:28px;letter-spacing:4px;color:#8a6a0a;text-shadow:2px 2px 0 rgba(255,255,255,0.6);font-weight:700;line-height:1}
+.detail-rating-text{font-family:'Press Start 2P',monospace;font-size:10px;color:#2a1a0a;text-shadow:1px 1px 0 rgba(255,255,255,0.5);letter-spacing:1px;padding:6px 12px;background:var(--gold);border:2px solid #2a1a0a;box-shadow:inset 1px 1px 0 #fff6b0}
+.detail-rating-num{font-family:'Press Start 2P',monospace;font-size:14px;color:#2a1a0a;text-shadow:1px 1px 0 rgba(255,255,255,0.5)}
+
+.detail-masukan-label{font-family:'Press Start 2P',monospace;font-size:9px;color:#2a1a0a;text-shadow:1px 1px 0 rgba(255,255,255,0.5);letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:6px;opacity:0.8}
+.detail-masukan-label .mi{font-size:14px}
+.detail-masukan{font-family:'VT323',monospace;font-size:20px;color:#2a1a0a;background:rgba(255,255,255,0.65);border:3px solid #2a1a0a;box-shadow:inset 2px 2px 0 rgba(0,0,0,0.15),inset -2px -2px 0 rgba(255,255,255,0.4);padding:14px 16px;line-height:1.5;white-space:pre-wrap;word-break:break-word;min-height:54px;letter-spacing:0.5px}
+.detail-masukan.empty{color:#6a5a4a;font-style:italic;background:rgba(0,0,0,0.05);border-style:dashed}
+
+.detail-actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.detail-actions .btn-mc{flex:1;min-width:160px;font-size:11px}
+.detail-read-badge{flex:1;text-align:center;padding:14px;background:#1e4a12;border:3px solid #000;box-shadow:inset 2px 2px 0 #4a7a2a,inset -2px -2px 0 #0d2a06;font-family:'Press Start 2P',monospace;font-size:10px;color:#fff;letter-spacing:1px;text-shadow:2px 2px 0 #000;display:flex;align-items:center;justify-content:center;gap:8px}
+.detail-read-badge .mi{font-size:18px;color:#a8f28f}
+
+.about-page{font-family:'VT323',monospace;color:#fff;max-width:640px;margin:0 auto}
+.about-page .panel{margin-bottom:16px}
+.about-school{background:linear-gradient(180deg,#3d2a15,#2a1a0a);border:4px solid #000;box-shadow:inset 2px 2px 0 #6a4a2a,inset -2px -2px 0 #0d0805,0 6px 0 rgba(0,0,0,0.5);padding:24px;margin-bottom:16px;text-align:center}
+.about-school .school-name{font-family:'Press Start 2P',monospace;font-size:14px;color:var(--gold);text-shadow:2px 2px 0 var(--gold-dark),2px 2px 0 rgba(0,0,0,0.7);letter-spacing:2px;line-height:1.8;margin-bottom:10px}
+.about-school .school-loc{font-family:'VT323',monospace;font-size:18px;color:#ddd;letter-spacing:1px;display:flex;align-items:center;justify-content:center;gap:8px}
+.about-school .school-loc .mi{font-size:20px;color:var(--diamond)}
+.about-list{list-style:none;padding:0}
+.about-list li{display:flex;align-items:center;gap:14px;padding:14px;background:#1a1a1a;border:2px solid #000;margin-bottom:8px;font-size:18px;letter-spacing:0.5px}
+.about-list li .mi{font-size:24px;color:var(--diamond);flex-shrink:0}
+.about-list li strong{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--gold);text-shadow:1px 1px 0 #000;letter-spacing:1px;display:block;margin-bottom:4px}
+.about-list li .sub{color:#bbb;font-size:16px}
+
+@media (max-width:768px){
+  .chart-label{width:100px;font-size:10px}
+  .chart-count{min-width:50px;font-size:13px}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .admin-header h1{font-size:20px}
+  .sidebar{width:240px}
+}
+@media (max-width:480px){
+  body{font-size:18px}
+  .header h1{font-size:15px}
+  .header .tagline{font-size:6px}
+  .header .logo-cube{width:40px;height:40px}
+  .panel,.panel-dark,.panel-grass{padding:14px 12px}
+  .btn-mc{font-size:9px;padding:12px 14px}
+  .rating-btn{width:50px;height:50px;font-size:14px}
+  .inv-section-title h3{font-size:8px}
+  .banner{height:110px}
+  .success-screen .big-icon{font-size:64px}
+  .success-screen h2{font-size:13px}
+  #loading .loading-title{font-size:15px}
+  .step{font-size:6px;padding:6px 8px}
+  .footer{font-size:7px}
+  .footer .credit{font-size:8px}
+  .footer .osis{font-size:8px}
+  .sound-toggle{width:40px;height:40px;font-size:18px}
+  .villager{width:65px}
+  .stat-grid{grid-template-columns:1fr}
+  .chart-label{width:80px;font-size:9px}
+  .chart-bar{height:28px}
+  .modal-mc-icon{font-size:44px}
+  .modal-mc-title{font-size:11px}
+  .modal-mc-body{font-size:17px}
+  .asp-reader .reader-item .name{font-size:10px}
+  .detail-name{font-size:11px}
+  .asp-reader .reader-item{padding:12px;gap:10px}
+  .asp-reader .reader-item .avatar{width:40px;height:40px}
+  .asp-reader .reader-item .avatar .mi{font-size:22px}
+  .detail-header-avatar{width:60px;height:60px}
+  .detail-header-avatar .mi{font-size:32px}
+  .detail-cat-icon{width:38px;height:38px}
+  .detail-cat-icon .mi{font-size:22px}
+  .detail-cat-title{font-size:9px}
+  .detail-stars{font-size:22px}
+  .detail-rating-text{font-size:8px}
+  .about-school .school-name{font-size:11px}
+  .btn-add-banner{font-size:12px;padding:14px}
+  .server-off-icon{font-size:56px}
+  .server-off-icon .mi{font-size:64px}
+  .server-off-title{font-size:14px}
+  .server-off-body{font-size:17px}
+}
+</style>
+</head>
+<body>
+
+<div id="loading">
+  <div class="loading-title">CRAFTOPIA</div>
+  <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+  <div class="loading-text">Loading world...</div>
+</div>
+
+<div class="cloud cloud-1"></div>
+<div class="cloud cloud-2"></div>
+<div class="cloud cloud-3"></div>
+
+<button class="sidebar-toggle" id="sidebarToggle">☰</button>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="sidebar" id="sidebar">
+  <button class="sidebar-close" id="sidebarClose">✕</button>
+  <div class="sidebar-title"><span class="mi">castle</span>CRAFTOPIA</div>
+  <div class="sidebar-section-title">MENU UTAMA</div>
+  <button class="sidebar-item active" id="menuStudent">
+    <span class="mi">home</span><span class="label">Halaman Siswa</span>
+  </button>
+  <button class="sidebar-item" id="menuAdmin">
+    <span class="mi">admin_panel_settings</span><span class="label">Panel Admin</span>
+  </button>
+  <div class="sidebar-section-title">INFORMASI</div>
+  <button class="sidebar-item" id="menuAbout">
+    <span class="mi">info</span><span class="label">Tentang</span>
+  </button>
+</div>
+
+<svg class="villager" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+  <rect x="25" y="70" width="50" height="60" fill="#8b6a4c"/>
+  <rect x="30" y="70" width="40" height="60" fill="#7a5a3c"/>
+  <rect x="25" y="70" width="50" height="6" fill="#a08060"/>
+  <rect x="8" y="75" width="20" height="35" fill="#8b6a4c"/>
+  <rect x="72" y="75" width="20" height="35" fill="#8b6a4c"/>
+  <rect x="8" y="75" width="20" height="6" fill="#a08060"/>
+  <rect x="72" y="75" width="20" height="6" fill="#a08060"/>
+  <rect x="8" y="105" width="20" height="4" fill="#6b4a2c"/>
+  <rect x="72" y="105" width="20" height="4" fill="#6b4a2c"/>
+  <rect x="25" y="15" width="50" height="55" fill="#c8b090"/>
+  <rect x="28" y="18" width="44" height="49" fill="#d8c0a0"/>
+  <rect x="32" y="28" width="14" height="3" fill="#5a4030"/>
+  <rect x="54" y="28" width="14" height="3" fill="#5a4030"/>
+  <rect x="34" y="34" width="8" height="8" fill="#3a2a1a"/>
+  <rect x="58" y="34" width="8" height="8" fill="#3a2a1a"/>
+  <rect x="36" y="36" width="3" height="3" fill="#fff"/>
+  <rect x="60" y="36" width="3" height="3" fill="#fff"/>
+  <rect x="43" y="44" width="14" height="14" fill="#a89070"/>
+  <rect x="45" y="46" width="10" height="10" fill="#988060"/>
+  <rect x="44" y="60" width="12" height="3" fill="#5a4030"/>
+  <rect x="44" y="62" width="12" height="2" fill="#3a2010"/>
+  <rect x="24" y="15" width="52" height="10" fill="#5cae3d"/>
+  <rect x="24" y="15" width="52" height="4" fill="#7ed957"/>
+  <rect x="24" y="23" width="52" height="2" fill="#3a7a26"/>
+  <rect x="28" y="128" width="18" height="10" fill="#4a3020"/>
+  <rect x="54" y="128" width="18" height="10" fill="#4a3020"/>
+  <rect x="86" y="95" width="10" height="10" fill="#4dd0e1" stroke="#0d7a8a" stroke-width="1"/>
+  <rect x="88" y="97" width="3" height="3" fill="#a0f0f8"/>
+</svg>
+
+<div id="app">
+
+  <!-- HALAMAN SISWA -->
+  <div id="studentPage">
+    <div class="header">
+      <div class="logo-cube"></div>
+      <h1>CRAFTOPIA</h1>
+      <div class="tagline">AYOO BERIKAN MASUKAN KALIAN</div>
+    </div>
+
+    <div class="banner" id="banner">
+      <div class="banner-placeholder" id="bannerPlaceholder">
+        <span class="mi">image</span>CRAFTOPIA BANNER
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step active" id="step1"><span class="step-num">1</span> LOGIN</div>
+      <div class="step" id="step2"><span class="step-num">2</span> MASUKAN</div>
+      <div class="step" id="step3"><span class="step-num">3</span> SELESAI</div>
+    </div>
+
+    <div id="screen-login">
+      <div class="panel">
+        <div class="panel-title"><span class="mi">search</span> CARI NAMAMU</div>
+        <label class="label-mc">NAMA LENGKAP (KETIK FULL NAME)</label>
+        <div class="autocomplete-wrap">
+          <input type="text" id="searchInput" class="input-mc" placeholder="Ketik nama lengkapmu..." autocomplete="off" spellcheck="false">
+          <div class="autocomplete-list hidden" id="autocompleteList"></div>
+        </div>
+        <div style="margin-top:16px;">
+          <label class="label-mc">KELAS / ROMBEL</label>
+          <input type="text" id="rombelDisplay" class="input-mc" readonly placeholder="— otomatis terisi —">
+        </div>
+        <div style="margin-top:20px;">
+          <button class="btn-mc" id="loginBtn" disabled><span class="mi">login</span> MASUK KE DUNIA</button>
+        </div>
+      </div>
+      <div class="panel panel-dark">
+        <div class="panel-title"><span class="mi">assignment</span> PETUNJUK</div>
+        <div style="font-size:18px; line-height:1.6; color:#ddd; padding-left:4px;">
+          1. Ketik <b>NAMA LENGKAP</b> kamu (harus full name)<br>
+          2. Nama akan muncul kalau ketikannya tepat<br>
+          3. Klik nama untuk memilih<br>
+          4. Kelas akan terisi otomatis<br>
+          5. Tekan MASUK KE DUNIA
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-eval" class="hidden">
+      <div class="panel-grass" style="text-align:center;">
+        <div class="panel-title"><span class="mi">person</span> SELAMAT DATANG</div>
+        <div id="userGreeting" style="font-family:'Press Start 2P',monospace; font-size:11px; color:#fff; text-shadow:2px 2px 0 #1e4a12; line-height:1.8; letter-spacing:1px;"></div>
+      </div>
+      <div class="panel panel-dark">
+        <div class="panel-title"><span class="mi">rate_review</span> MASUKAN 4 LOMBA</div>
+
+        <div class="inv-section">
+          <div class="inv-section-title">
+            <div class="inv-icon futsal"><span class="mi">sports_soccer</span></div>
+            <h3>FUTSAL<br>PUTRA / PUTRI</h3>
+          </div>
+          <div class="rating-wrap">
+            <div class="rating-row" data-category="futsal">
+              <button class="rating-btn" data-value="1">1<span class="rating-label">SANGAT KURANG</span></button>
+              <button class="rating-btn" data-value="2">2<span class="rating-label">KURANG</span></button>
+              <button class="rating-btn" data-value="3">3<span class="rating-label">BAIK</span></button>
+              <button class="rating-btn" data-value="4">4<span class="rating-label">SANGAT BAIK</span></button>
+            </div>
+          </div>
+          <textarea data-category="futsal" id="masukan-futsal" maxlength="10000" placeholder="Masukan untuk Futsal (opsional)..."></textarea>
+        </div>
+
+        <div class="inv-section">
+          <div class="inv-section-title">
+            <div class="inv-icon noc"><span class="mi">psychology</span></div>
+            <h3>NOC<br>NEBLOG OF CHAMPIONS</h3>
+          </div>
+          <div class="rating-wrap">
+            <div class="rating-row" data-category="noc">
+              <button class="rating-btn" data-value="1">1<span class="rating-label">SANGAT KURANG</span></button>
+              <button class="rating-btn" data-value="2">2<span class="rating-label">KURANG</span></button>
+              <button class="rating-btn" data-value="3">3<span class="rating-label">BAIK</span></button>
+              <button class="rating-btn" data-value="4">4<span class="rating-label">SANGAT BAIK</span></button>
+            </div>
+          </div>
+          <textarea data-category="noc" id="masukan-noc" maxlength="10000" placeholder="Masukan untuk NOC (opsional)..."></textarea>
+        </div>
+
+        <div class="inv-section">
+          <div class="inv-section-title">
+            <div class="inv-icon esport"><span class="mi">sports_esports</span></div>
+            <h3>ESPORT<br>MOBILE LEGENDS</h3>
+          </div>
+          <div class="rating-wrap">
+            <div class="rating-row" data-category="esport_ml">
+              <button class="rating-btn" data-value="1">1<span class="rating-label">SANGAT KURANG</span></button>
+              <button class="rating-btn" data-value="2">2<span class="rating-label">KURANG</span></button>
+              <button class="rating-btn" data-value="3">3<span class="rating-label">BAIK</span></button>
+              <button class="rating-btn" data-value="4">4<span class="rating-label">SANGAT BAIK</span></button>
+            </div>
+          </div>
+          <textarea data-category="esport_ml" id="masukan-esport_ml" maxlength="10000" placeholder="Masukan untuk Esport ML (opsional)..."></textarea>
+        </div>
+
+        <div class="inv-section">
+          <div class="inv-section-title">
+            <div class="inv-icon watersocks"><span class="mi">water_drop</span></div>
+            <h3>WATERSOCK'S</h3>
+          </div>
+          <div class="rating-wrap">
+            <div class="rating-row" data-category="watersocks">
+              <button class="rating-btn" data-value="1">1<span class="rating-label">SANGAT KURANG</span></button>
+              <button class="rating-btn" data-value="2">2<span class="rating-label">KURANG</span></button>
+              <button class="rating-btn" data-value="3">3<span class="rating-label">BAIK</span></button>
+              <button class="rating-btn" data-value="4">4<span class="rating-label">SANGAT BAIK</span></button>
+            </div>
+          </div>
+          <textarea data-category="watersocks" id="masukan-watersocks" maxlength="10000" placeholder="Masukan untuk Watersock's (opsional)..."></textarea>
+        </div>
+
+        <div class="inv-section">
+          <div class="inv-section-title">
+            <div class="inv-icon apresiasi"><span class="mi">favorite</span></div>
+            <h3>APRESIASI<br>UNTUK PANITIA</h3>
+          </div>
+          <textarea id="apresiasi" maxlength="10000" placeholder="Tulis ucapan terima kasih untuk panitia (opsional)..." style="min-height:90px;"></textarea>
+        </div>
+
+        <div style="text-align:center; padding:8px 0;">
+          <button class="btn-mc btn-gold" id="submitBtn"><span class="mi">send</span> KIRIM MASUKAN</button>
+        </div>
+        <div style="text-align:center; margin-top:12px;">
+          <button class="btn-mc btn-stone" id="logoutBtn"><span class="mi">logout</span> LOGOUT</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-success" class="hidden">
+      <div class="panel panel-dark">
+        <div class="success-screen">
+          <div class="big-icon"><span class="mi">diamond</span></div>
+          <h2>BERHASIL!!</h2>
+          <p>Terima kasih!<br>Masukan kamu telah tersimpan.</p>
+          <div style="margin-top:20px;padding:16px;background:#1e4a12;border:3px solid #000;box-shadow:inset 2px 2px 0 #4a7a2a,inset -2px -2px 0 #0d2a06;font-family:'Press Start 2P',monospace;font-size:9px;color:#fff;text-shadow:2px 2px 0 #000;letter-spacing:1px;line-height:1.8">
+            <span class="mi" style="font-size:20px;vertical-align:middle">check_circle</span><br>
+            MASUKAN KAMU SUDAH TERKIRIM<br>
+            <span style="color:#a8f28f;font-size:8px">Tidak dapat mengirim ulang</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      CRAFTOPIA © CLASSMEET<br>
+      <span class="osis">@by_osis&amp;MPK-Nelbog</span>
+    </div>
+  </div>
+
+  <!-- HALAMAN ADMIN -->
+  <div id="adminPage" class="hidden">
+    <div class="admin-header">
+      <h1>⚙ CRAFTOPIA ADMIN</h1>
+      <div class="badge">CLASSMEET PANEL</div>
+    </div>
+
+    <div id="adminLogin" class="admin-container" style="max-width:420px">
+      <div class="brutal-panel">
+        <div class="brutal-panel-title">🔒 ADMIN LOGIN</div>
+        <div style="margin-bottom:14px;">
+          <label style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:6px;">USERNAME</label>
+          <input type="text" id="adminUser" class="brutal-input" placeholder="admin" autocomplete="username">
+        </div>
+        <div style="margin-bottom:16px;">
+          <label style="font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:6px;">PASSWORD</label>
+          <input type="password" id="adminPass" class="brutal-input" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button class="brutal-btn full" id="adminLoginBtn">MASUK</button>
+        <div id="adminLoginMsg" style="margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#c0392b;"></div>
+      </div>
+    </div>
+
+    <div id="adminDashboard" class="admin-container hidden">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+        <button class="brutal-btn cyan" id="btnRefresh"><span class="mi">refresh</span> REFRESH</button>
+        <button class="brutal-btn green" id="btnReader"><span class="mi">book</span> LIHAT MASUKAN</button>
+        <button class="brutal-btn danger" id="btnResetAsp"><span class="mi">delete</span> RESET MASUKAN</button>
+        <button class="brutal-btn black" id="btnResetSess"><span class="mi">logout</span> LOGOUT SEMUA SISWA</button>
+        <button class="brutal-btn" id="btnExport"><span class="mi">download</span> EXPORT CSV</button>
+        <button class="brutal-btn black" id="btnAdminLogout"><span class="mi">logout</span> LOGOUT ADMIN</button>
+      </div>
+
+      <div class="stat-grid" id="statCards"></div>
+
+      <div class="brutal-panel">
+        <div class="brutal-panel-title">📊 STATISTIK RATING PER LOMBA</div>
+        <div id="chartContainer"></div>
+      </div>
+
+      <div class="brutal-panel">
+        <div class="brutal-panel-title">🖼 MANAGE BANNER</div>
+        <button class="btn-add-banner" id="btnAddBanner"><span class="mi">add_photo_alternate</span> TAMBAH BANNER BARU</button>
+        <div id="bannerSlots"></div>
+        <div style="margin-top:16px;">
+          <button class="brutal-btn danger" id="btnDeleteAllBanners" style="width:100%;"><span class="mi">delete_sweep</span> HAPUS SEMUA BANNER</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="adminReader" class="hidden">
+      <div class="asp-reader">
+        <div class="reader-header">
+          <h2><span class="mi">book</span> LIHAT MASUKAN</h2>
+          <p>Daftar siswa yang sudah mengirim masukan</p>
+        </div>
+        <div class="reader-tabs" id="readerTabs"></div>
+        <div class="reader-search">
+          <input type="text" id="readerSearch" placeholder="Cari nama siswa atau kelas..." autocomplete="off">
+        </div>
+        <div class="reader-list" id="readerList"></div>
+        <div style="margin-top:20px;text-align:center;">
+          <button class="btn-mc btn-stone" id="btnBackToAdmin"><span class="mi">arrow_back</span> KEMBALI KE DASHBOARD</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="adminDetail" class="hidden">
+      <div class="asp-reader">
+        <div id="detailContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN TENTANG -->
+  <div id="aboutPage" class="hidden">
+    <div class="about-page">
+      <div class="header">
+        <div class="logo-cube"></div>
+        <h1>CRAFTOPIA</h1>
+        <div class="tagline">AYOO BERIKAN MASUKAN KALIAN</div>
+      </div>
+
+      <div class="about-school">
+        <div class="school-name">SMPN 1 LEUWILIANG</div>
+        <div class="school-loc"><span class="mi">location_on</span> Bogor, Jawa Barat</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span class="mi">info</span> TENTANG</div>
+        <div style="font-size:20px; line-height:1.6; color:#2a2a2a; text-align:center; font-family:'VT323',monospace; letter-spacing:0.5px;">
+          <strong style="font-family:'Press Start 2P',monospace;font-size:11px;color:#2a1a0a;display:block;margin-bottom:12px">CRAFTOPIA</strong>
+          Platform pengumpulan <b>masukan dan apresiasi</b> untuk kegiatan <b>Classmeet</b>.<br>
+          Berikan penilaianmu terhadap 4 lomba, sampaikan kritik, saran, dan apresiasi.<br><br>
+          <span style="color:#8a6a0a;font-weight:bold">AYOO BERIKAN MASUKAN KALIAN OF VOICES</span>
+        </div>
+      </div>
+
+      <div class="panel panel-dark">
+        <div class="panel-title"><span class="mi">list</span> LOMBA YANG DIEVALUASI</div>
+        <ul class="about-list">
+          <li><span class="mi">sports_soccer</span><div><strong>FUTSAL PUTRA/PUTRI</strong><span class="sub">Penilaian permainan dan pelaksanaan</span></div></li>
+          <li><span class="mi">psychology</span><div><strong>NOC — NEBLOG OF CHAMPIONS</strong><span class="sub">Penilaian cerdas cermat</span></div></li>
+          <li><span class="mi">sports_esports</span><div><strong>ESPORT MOBILE LEGENDS</strong><span class="sub">Penilaian turnamen ML</span></div></li>
+          <li><span class="mi">water_drop</span><div><strong>WATERSOCK'S</strong><span class="sub">Penilaian permainan watersock</span></div></li>
+        </ul>
+      </div>
+
+      <div class="panel panel-dark">
+        <div class="panel-title"><span class="mi">star</span> SKALA RATING</div>
+        <ul class="about-list">
+          <li><span class="mi">sentiment_very_dissatisfied</span><div><strong>1 — SANGAT KURANG</strong></div></li>
+          <li><span class="mi">sentiment_dissatisfied</span><div><strong>2 — KURANG</strong></div></li>
+          <li><span class="mi">sentiment_satisfied</span><div><strong>3 — BAIK</strong></div></li>
+          <li><span class="mi">sentiment_very_satisfied</span><div><strong>4 — SANGAT BAIK</strong></div></li>
+        </ul>
+      </div>
+
+      <div class="panel panel-dark">
+        <div class="panel-title"><span class="mi">code</span> DI BUAT OLEH :</div>
+        <div style="text-align:center; padding:16px;">
+          <a href="https://RizzXploit.my.id" target="_blank" rel="noopener" style="display:inline-block; font-family:'Press Start 2P',monospace; font-size:12px; color:var(--gold); text-decoration:none; padding:10px 18px; background:rgba(0,0,0,0.5); border:2px solid var(--gold); letter-spacing:2px; margin-bottom:12px; transition:all 0.15s" onmouseover="this.style.background='#ffd700';this.style.color='#000'" onmouseout="this.style.background='rgba(0,0,0,0.5)';this.style.color='#ffd700'">@by RizzXploit</a>
+          <div style="color:#888;font-size:16px">Made with ❤ for Classmeet</div>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;text-align:center;">
+        <button class="btn-mc btn-stone" id="btnBackHomeFromAbout"><span class="mi">arrow_back</span> KEMBALI</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<!-- POPUP SERVER OFF -->
+<div id="serverOffOverlay">
+  <div class="server-off-box">
+    <div class="server-off-icon"><span class="mi">cloud_off</span></div>
+    <div class="server-off-title">SERVER OFF!</div>
+    <div class="server-off-body">
+      Server sedang <strong>TIDAK AKTIF</strong>.<br>
+      Silakan hubungi panitia atau coba lagi nanti.
+    </div>
+    <div class="server-off-hint">
+      <span class="mi" style="font-size:14px;vertical-align:middle">info</span>
+      Servernya belum makan <strong> Tunggu aje ye</strong> 
+    </div>
+    <button class="server-off-btn" id="serverOffRetry"><span class="mi">refresh</span> COBA LAGI</button>
+    <div class="server-off-auto">Auto-retry dalam <span id="serverOffTimer">5</span> detik...</div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-mc" id="modalBox">
+    <div class="modal-mc-icon" id="modalIcon"></div>
+    <div class="modal-mc-title" id="modalTitle">Konfirmasi</div>
+    <div class="modal-mc-body" id="modalBody">Apakah Anda yakin?</div>
+    <div class="modal-mc-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<button class="sound-toggle" id="soundToggle" title="Toggle Sound">🔊</button>
+
+<script>
+const BASE_API = 'https://delegation-construction-recorders-delivery.trycloudflare.com';
+
+// ===== SOUND =====
+const Sound = (function() {
+  let ctx = null; let muted = false;
+  function init() {
+    if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  function tone(freq, duration, type, volume) {
+    if (muted || !ctx) return;
+    const osc = ctx.createOscillator(); const gain = ctx.createGain();
+    osc.type = type || 'square'; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(volume || 0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + duration);
+  }
+  function layer(tones) { tones.forEach(function(t) { setTimeout(function() { tone(t.f, t.d, t.t, t.v); }, t.delay || 0); }); }
+  return {
+    init: init, setMuted: function(m) { muted = m; }, isMuted: function() { return muted; },
+    click: function() { init(); layer([{ f: 880, d: 0.05, t: 'square', v: 0.1 }]); },
+    select: function() { init(); layer([{ f: 660, d: 0.06, t: 'square', v: 0.12 }, { f: 990, d: 0.08, t: 'square', v: 0.12, delay: 50 }]); },
+    rating: function() { init(); layer([{ f: 740, d: 0.05, t: 'square', v: 0.13 }, { f: 1110, d: 0.09, t: 'square', v: 0.13, delay: 40 }]); },
+    success: function() { init(); layer([{ f: 523, d: 0.1, t: 'square', v: 0.15 }, { f: 659, d: 0.1, t: 'square', v: 0.15, delay: 90 }, { f: 784, d: 0.1, t: 'square', v: 0.15, delay: 180 }, { f: 1046, d: 0.2, t: 'square', v: 0.18, delay: 270 }]); },
+    error: function() { init(); layer([{ f: 200, d: 0.15, t: 'sawtooth', v: 0.12 }, { f: 150, d: 0.2, t: 'sawtooth', v: 0.12, delay: 100 }]); },
+    victory: function() { init(); layer([{ f: 523, d: 0.08, t: 'square', v: 0.14 }, { f: 659, d: 0.08, t: 'square', v: 0.14, delay: 80 }, { f: 784, d: 0.08, t: 'square', v: 0.14, delay: 160 }, { f: 1046, d: 0.15, t: 'square', v: 0.16, delay: 240 }, { f: 784, d: 0.06, t: 'square', v: 0.13, delay: 400 }, { f: 1046, d: 0.3, t: 'square', v: 0.18, delay: 470 }]); }
+  };
+})();
+document.addEventListener('click', function() { Sound.init(); }, { once: true });
+$('#soundToggle').addEventListener('click', function() {
+  const muted = !Sound.isMuted(); Sound.setMuted(muted);
+  this.textContent = muted ? '🔇' : '🔊'; this.classList.toggle('muted', muted);
+  if (!muted) Sound.click();
+});
+
+function $(sel) { return document.querySelector(sel); }
+function $$(sel) { return document.querySelectorAll(sel); }
+
+function showToast(msg, type) {
+  type = type || 'info';
+  const t = $('#toast'); t.textContent = msg; t.className = 'toast show ' + type;
+  clearTimeout(t._timeout);
+  t._timeout = setTimeout(function() { t.classList.remove('show'); }, 3200);
+}
+
+// ===== SERVER OFF POPUP =====
+let serverOffTimer = null;
+let serverOffCountdown = 5;
+let serverOffActive = false;
+
+function showServerOff() {
+  if (serverOffActive) return;
+  serverOffActive = true;
+  serverOffCountdown = 5;
+  $('#serverOffOverlay').classList.add('show');
+  $('#serverOffTimer').textContent = serverOffCountdown;
+
+  clearInterval(serverOffTimer);
+  serverOffTimer = setInterval(function() {
+    serverOffCountdown--;
+    $('#serverOffTimer').textContent = serverOffCountdown;
+    if (serverOffCountdown <= 0) {
+      clearInterval(serverOffTimer);
+      retryServerConnection();
+    }
+  }, 1000);
+}
+
+function hideServerOff() {
+  if (!serverOffActive) return;
+  serverOffActive = false;
+  clearInterval(serverOffTimer);
+  $('#serverOffOverlay').classList.remove('show');
+}
+
+async function retryServerConnection() {
+  try {
+    const res = await fetch(BASE_API + '/api/health', { method: 'GET' });
+    if (res.ok) {
+      hideServerOff();
+      showToast('Server terhubung kembali!', 'success');
+      // Reload data
+      loadBanners();
+      if (state.studentToken) checkSubmissionStatus();
+      if (state.adminToken) loadAdminDashboard();
+    } else {
+      serverOffCountdown = 5;
+      $('#serverOffTimer').textContent = serverOffCountdown;
+      serverOffTimer = setInterval(function() {
+        serverOffCountdown--;
+        $('#serverOffTimer').textContent = serverOffCountdown;
+        if (serverOffCountdown <= 0) { clearInterval(serverOffTimer); retryServerConnection(); }
+      }, 1000);
+    }
+  } catch (e) {
+    serverOffCountdown = 5;
+    $('#serverOffTimer').textContent = serverOffCountdown;
+    serverOffTimer = setInterval(function() {
+      serverOffCountdown--;
+      $('#serverOffTimer').textContent = serverOffCountdown;
+      if (serverOffCountdown <= 0) { clearInterval(serverOffTimer); retryServerConnection(); }
+    }, 1000);
+  }
+}
+
+$('#serverOffRetry').addEventListener('click', function() {
+  clearInterval(serverOffTimer);
+  retryServerConnection();
+});
+
+// ===== MODAL =====
+const Modal = (function() {
+  let resolveFn = null;
+  function show(opts) {
+    return new Promise(function(resolve) {
+      resolveFn = resolve;
+      const overlay = $('#modalOverlay');
+      const icon = $('#modalIcon');
+      const title = $('#modalTitle');
+      const body = $('#modalBody');
+      const actions = $('#modalActions');
+      icon.innerHTML = opts.icon || '<span class="mi">help</span>';
+      title.textContent = opts.title || 'Konfirmasi';
+      body.innerHTML = opts.body || '';
+      actions.innerHTML = '';
+      const btns = opts.buttons || [
+        { label: 'YA', value: true, style: 'yes' },
+        { label: 'BATAL', value: false, style: 'no' },
+      ];
+      btns.forEach(function(b) {
+        const el = document.createElement('button');
+        if (document.body.classList.contains('admin-mode')) {
+          el.className = 'btn-brutal-modal ' + (b.style || 'no');
+        } else {
+          el.className = 'btn-mc ' + (b.style === 'yes' ? '' : (b.style === 'danger' ? 'btn-red' : 'btn-stone'));
+        }
+        el.textContent = b.label;
+        el.addEventListener('click', function() {
+          close();
+          if (resolveFn) { resolveFn(b.value); resolveFn = null; }
+        });
+        actions.appendChild(el);
+      });
+      overlay.classList.add('show');
+    });
+  }
+  function close() { $('#modalOverlay').classList.remove('show'); }
+  return {
+    show: show, close: close,
+    confirm: function(opts) {
+      return show(Object.assign({ icon: '<span class="mi">help</span>', title: 'Konfirmasi', buttons: [
+        { label: 'YA', value: true, style: 'yes' }, { label: 'BATAL', value: false, style: 'no' },
+      ]}, opts));
+    },
+    alert: function(opts) {
+      return show(Object.assign({ icon: '<span class="mi">info</span>', title: 'Info', buttons: [
+        { label: 'OK', value: true, style: 'yes' },
+      ]}, opts));
+    },
+    danger: function(opts) {
+      return show(Object.assign({ icon: '<span class="mi">warning</span>', title: 'PERHATIAN!', buttons: [
+        { label: 'YA, LANJUTKAN', value: true, style: 'danger' }, { label: 'BATAL', value: false, style: 'no' },
+      ]}, opts));
+    },
+  };
+})();
+$('#modalOverlay').addEventListener('click', function(e) { if (e.target === this) Modal.close(); });
+
+// ===== API =====
+async function apiFetch(path, opts) {
+  opts = opts || {};
+  const headers = { 'Content-Type': 'application/json' };
+  if (opts.token) headers.Authorization = 'Bearer ' + opts.token;
+  try {
+    const res = await fetch(BASE_API + path, {
+      method: opts.method || 'GET', headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+    });
+    let data = null; try { data = await res.json(); } catch (_) {}
+    // Kalau request sukses → sembunyikan server off
+    if (res.status !== 0) hideServerOff();
+    return { ok: res.ok, status: res.status, data: data };
+  } catch (e) {
+    // Network error → tampilkan popup server off
+    showServerOff();
+    return { ok: false, status: 0, data: { message: 'Tidak dapat terhubung ke server' } };
+  }
+}
+
+const sidebar = $('#sidebar');
+const sidebarOverlay = $('#sidebarOverlay');
+function openSidebar() { sidebar.classList.add('open'); sidebarOverlay.classList.add('open'); }
+function closeSidebar() { sidebar.classList.remove('open'); sidebarOverlay.classList.remove('open'); }
+$('#sidebarToggle').addEventListener('click', function() {
+  Sound.click();
+  if (sidebar.classList.contains('open')) closeSidebar(); else openSidebar();
+});
+$('#sidebarClose').addEventListener('click', closeSidebar);
+sidebarOverlay.addEventListener('click', closeSidebar);
+
+function switchMenu(menu) {
+  closeSidebar();
+  $$('.sidebar-item').forEach(function(el) { el.classList.remove('active'); });
+  if (menu === 'student') {
+    $('#menuStudent').classList.add('active');
+    document.body.classList.remove('admin-mode');
+    $('#studentPage').classList.remove('hidden');
+    $('#adminPage').classList.add('hidden');
+    $('#aboutPage').classList.add('hidden');
+  } else if (menu === 'admin') {
+    $('#menuAdmin').classList.add('active');
+    document.body.classList.add('admin-mode');
+    $('#studentPage').classList.add('hidden');
+    $('#adminPage').classList.remove('hidden');
+    $('#aboutPage').classList.add('hidden');
+    const adminToken = localStorage.getItem('adminToken');
+    if (adminToken) {
+      state.adminToken = adminToken;
+      $('#adminLogin').classList.add('hidden');
+      $('#adminDashboard').classList.remove('hidden');
+      $('#adminReader').classList.add('hidden');
+      $('#adminDetail').classList.add('hidden');
+      loadAdminDashboard();
+    } else {
+      $('#adminLogin').classList.remove('hidden');
+      $('#adminDashboard').classList.add('hidden');
+      $('#adminReader').classList.add('hidden');
+      $('#adminDetail').classList.add('hidden');
+    }
+  } else if (menu === 'about') {
+    $('#menuAbout').classList.add('active');
+    document.body.classList.remove('admin-mode');
+    $('#studentPage').classList.add('hidden');
+    $('#adminPage').classList.add('hidden');
+    $('#aboutPage').classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+}
+$('#menuStudent').addEventListener('click', function() { Sound.click(); switchMenu('student'); });
+$('#menuAdmin').addEventListener('click', function() { Sound.click(); switchMenu('admin'); });
+$('#menuAbout').addEventListener('click', function() { Sound.click(); switchMenu('about'); });
+$('#btnBackHomeFromAbout').addEventListener('click', function() { Sound.click(); switchMenu('student'); });
+
+window.addEventListener('load', function() {
+  setTimeout(function() { $('#loading').classList.add('hide'); }, 1500);
+});
+
+const state = {
+  selectedStudent: null, studentToken: null,
+  ratings: { futsal: null, noc: null, esport_ml: null, watersocks: null },
+  banners: [], currentBannerIdx: 0,
+  adminToken: null, adminPage: 1,
+  readerFilter: 'unread', readerList: [], readerSearch: '',
+  submitted: false,
+};
+
+async function loadBanners() {
+  const res = await apiFetch('/api/banners');
+  if (!res.ok) return;
+  const all = (res.data && res.data.data && res.data.data.banners) || [];
+  state.banners = all.filter(function(b) { return b.image_url; });
+  if (state.banners.length > 0) {
+    rotateBanner();
+    clearInterval(window._bannerInterval);
+    window._bannerInterval = setInterval(rotateBanner, 4500);
+  }
+}
+function rotateBanner() {
+  if (state.banners.length === 0) return;
+  const b = state.banners[state.currentBannerIdx];
+  $('#banner').style.backgroundImage = "url('" + BASE_API + b.image_url + "')";
+  $('#bannerPlaceholder').style.display = 'none';
+  state.currentBannerIdx = (state.currentBannerIdx + 1) % state.banners.length;
+}
+
+const searchInput = $('#searchInput');
+const autocompleteList = $('#autocompleteList');
+const loginBtn = $('#loginBtn');
+let lastSearchValue = '';
+
+searchInput.addEventListener('input', function(e) {
+  const q = e.target.value.trim();
+  if (state.selectedStudent && state.selectedStudent.nama !== e.target.value.trim().toUpperCase()) {
+    state.selectedStudent = null; $('#rombelDisplay').value = ''; loginBtn.disabled = true;
+  }
+  if (q.length < 3) { autocompleteList.classList.add('hidden'); return; }
+  lastSearchValue = q;
+  doSearch(q, lastSearchValue);
+});
+searchInput.addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (loginBtn.disabled) {
+      const q = searchInput.value.trim();
+      if (q.length >= 3) doSearch(q, q);
+    } else doLogin();
+  }
+});
+searchInput.addEventListener('blur', function() { setTimeout(function() { autocompleteList.classList.add('hidden'); }, 250); });
+searchInput.addEventListener('focus', function() { if (autocompleteList.children.length > 0) autocompleteList.classList.remove('hidden'); });
+
+async function doSearch(q, currentValue) {
+  const res = await apiFetch('/api/students/search?q=' + encodeURIComponent(q));
+  if (currentValue && searchInput.value.trim() !== currentValue) return;
+  if (!res.ok) return;
+  const results = (res.data && res.data.data && res.data.data.results) || [];
+  renderAutocomplete(results, q);
+}
+
+function renderAutocomplete(results, query) {
+  autocompleteList.innerHTML = '';
+  const normQuery = query.trim().toUpperCase();
+  const exact = results.find(function(r) {
+    const nama = typeof r === 'string' ? r : r.nama;
+    return nama.toUpperCase() === normQuery;
+  });
+  if (!exact) {
+    const div = document.createElement('div');
+    div.className = 'autocomplete-item';
+    div.style.color = '#888'; div.style.cursor = 'default';
+    div.textContent = 'Nama tidak ditemukan — pastikan nama lengkap';
+    autocompleteList.appendChild(div);
+    autocompleteList.classList.remove('hidden');
+    return;
+  }
+  const nama = typeof exact === 'string' ? exact : exact.nama;
+  const rombel = typeof exact === 'object' ? exact.rombel : null;
+  const div = document.createElement('div');
+  div.className = 'autocomplete-item';
+  div.innerHTML = nama + (rombel ? '<span class="item-rombel">Kelas: ' + rombel + '</span>' : '');
+  div.addEventListener('click', function() { selectStudent(nama, rombel); });
+  autocompleteList.appendChild(div);
+  autocompleteList.classList.remove('hidden');
+}
+
+function selectStudent(nama, rombel) {
+  Sound.select();
+  state.selectedStudent = { nama: nama, rombel: rombel || '...' };
+  searchInput.value = nama;
+  $('#rombelDisplay').value = rombel || '... (diambil saat login)';
+  autocompleteList.classList.add('hidden');
+  loginBtn.disabled = false;
+}
+
+loginBtn.addEventListener('click', doLogin);
+
+async function doLogin() {
+  if (!state.selectedStudent) { showToast('Pilih nama kamu dulu', 'error'); Sound.error(); return; }
+  Sound.click();
+  const btn = loginBtn; btn.disabled = true; btn.textContent = '⏳ MASUK...';
+  const res = await apiFetch('/api/students/login', { method: 'POST', body: { nama: state.selectedStudent.nama } });
+  btn.disabled = false;
+  btn.innerHTML = '<span class="mi">login</span> MASUK KE DUNIA';
+  if (!res.ok) {
+    Sound.error();
+    if (res.status === 429) showToast('Terlalu banyak percobaan. Coba lagi nanti.', 'error');
+    else if (res.status === 0) showToast('Server tidak terhubung', 'error');
+    else showToast('Nama tidak ditemukan', 'error');
+    return;
+  }
+  const data = res.data && res.data.data;
+  if (!data || !data.token || !data.student) { Sound.error(); showToast('Respon server tidak valid', 'error'); return; }
+  state.studentToken = data.token;
+  state.selectedStudent = data.student;
+  localStorage.setItem('studentToken', data.token);
+  Sound.success();
+  showToast('Selamat datang, ' + data.student.nama + '!', 'success');
+  await checkSubmissionStatus();
+}
+
+async function checkSubmissionStatus() {
+  if (!state.studentToken) return;
+  const res = await apiFetch('/api/aspirations/status', { token: state.studentToken });
+  if (!res.ok) return;
+  const submitted = res.data && res.data.data && res.data.data.submitted === true;
+  state.submitted = submitted;
+  if (submitted) showSuccessScreen();
+  else showEvalScreen();
+}
+
+function showEvalScreen() {
+  $('#screen-login').classList.add('hidden');
+  $('#screen-eval').classList.remove('hidden');
+  $('#screen-success').classList.add('hidden');
+  $('#step1').classList.remove('active');
+  $('#step1').classList.add('done');
+  $('#step2').classList.add('active');
+  const s = state.selectedStudent;
+  if (s) $('#userGreeting').innerHTML = 'NAMA: ' + s.nama + '<br>KELAS: ' + s.rombel;
+  window.scrollTo(0, 0);
+}
+function showSuccessScreen() {
+  $('#screen-login').classList.add('hidden');
+  $('#screen-eval').classList.add('hidden');
+  $('#screen-success').classList.remove('hidden');
+  $('#step2').classList.remove('active');
+  $('#step2').classList.add('done');
+  $('#step3').classList.add('active');
+  Sound.victory();
+  window.scrollTo(0, 0);
+}
+function showLoginScreen() {
+  $('#screen-login').classList.remove('hidden');
+  $('#screen-eval').classList.add('hidden');
+  $('#screen-success').classList.add('hidden');
+  $('#step1').classList.add('active');
+  $('#step1').classList.remove('done');
+  $('#step2').classList.remove('active', 'done');
+  $('#step3').classList.remove('active', 'done');
+  window.scrollTo(0, 0);
+}
+
+$$('.rating-row').forEach(function(row) {
+  const category = row.dataset.category;
+  row.querySelectorAll('.rating-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      Sound.rating();
+      row.querySelectorAll('.rating-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      state.ratings[category] = parseInt(btn.dataset.value, 10);
+    });
+  });
+});
+
+$('#submitBtn').addEventListener('click', doSubmit);
+
+async function doSubmit() {
+  const missing = [];
+  ['futsal', 'noc', 'esport_ml', 'watersocks'].forEach(function(cat) {
+    if (!state.ratings[cat]) missing.push(cat);
+  });
+  if (missing.length > 0) {
+    Sound.error();
+    showToast('Semua lomba wajib diberi rating!', 'error');
+    const first = missing[0];
+    const el = document.querySelector('.rating-row[data-category="' + first + '"]');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  Sound.click();
+  const payload = {
+    futsal: { rating: state.ratings.futsal, masukan: ($('#masukan-futsal').value || '').trim() },
+    noc: { rating: state.ratings.noc, masukan: ($('#masukan-noc').value || '').trim() },
+    esport_ml: { rating: state.ratings.esport_ml, masukan: ($('#masukan-esport_ml').value || '').trim() },
+    watersocks: { rating: state.ratings.watersocks, masukan: ($('#masukan-watersocks').value || '').trim() },
+    apresiasi: ($('#apresiasi').value || '').trim(),
+  };
+  const btn = $('#submitBtn');
+  btn.disabled = true;
+  btn.innerHTML = '⏳ MENGIRIM...';
+  const res = await apiFetch('/api/aspirations/submit', { method: 'POST', token: state.studentToken, body: payload });
+  btn.disabled = false;
+  btn.innerHTML = '<span class="mi">send</span> KIRIM MASUKAN';
+  if (!res.ok) {
+    Sound.error();
+    if (res.status === 409) { showToast('Kamu sudah pernah mengirim masukan', 'info'); showSuccessScreen(); }
+    else if (res.status === 403) { showToast('Masukan sedang ditutup', 'error'); }
+    else if (res.status === 0) { showToast('Server tidak terhubung', 'error'); }
+    else if (res.status === 400 && res.data && res.data.code === 'PROFANITY') {
+      // Kena filter kata kasar
+      showToast(res.data.message || 'Maaf, masukan kamu mengandung kata yang tidak pantas. Mohon diubah.', 'error');
+      Modal.danger({
+        icon: '<span class="mi">block</span>',
+        title: 'KATA TIDAK PANTAS!',
+        body: 'Masukan kamu mengandung kata yang <b>tidak pantas</b>.<br><br>Mohon ubah kata-kata tersebut dan coba lagi.',
+        buttons: [{ label: 'OK, SAYA UBAH', value: true, style: 'yes' }]
+      });
+    }
+    else { showToast((res.data && res.data.message) || 'Gagal mengirim masukan', 'error'); }
+    return;
+  }
+  state.submitted = true;
+  showToast('Terima kasih! Masukan kamu berhasil dikirim.', 'success');
+  showSuccessScreen();
+}
+
+$('#logoutBtn').addEventListener('click', async function() {
+  Sound.click();
+  const ok = await Modal.confirm({
+    icon: '<span class="mi">logout</span>',
+    title: 'Logout?',
+    body: 'Kamu akan keluar dari sesi ini.'
+  });
+  if (!ok) return;
+  if (state.studentToken) {
+    apiFetch('/api/students/logout', { method: 'POST', token: state.studentToken }).catch(function(){});
+  }
+  state.studentToken = null;
+  state.selectedStudent = null;
+  state.submitted = false;
+  state.ratings = { futsal: null, noc: null, esport_ml: null, watersocks: null };
+  localStorage.removeItem('studentToken');
+  searchInput.value = '';
+  lastSearchValue = '';
+  $('#rombelDisplay').value = '';
+  loginBtn.disabled = true;
+  loginBtn.innerHTML = '<span class="mi">login</span> MASUK KE DUNIA';
+  autocompleteList.innerHTML = '';
+  autocompleteList.classList.add('hidden');
+  $$('.rating-btn').forEach(function(b) { b.classList.remove('active'); });
+  $$('textarea').forEach(function(t) { t.value = ''; });
+  showLoginScreen();
+  showToast('Berhasil logout', 'info');
+});
+
+$('#adminLoginBtn').addEventListener('click', doAdminLogin);
+$('#adminPass').addEventListener('keypress', function(e) { if (e.key === 'Enter') doAdminLogin(); });
+
+async function doAdminLogin() {
+  const username = $('#adminUser').value.trim();
+  const password = $('#adminPass').value;
+  if (!username || !password) { $('#adminLoginMsg').textContent = 'Isi username & password'; return; }
+  $('#adminLoginMsg').textContent = '';
+  const btn = $('#adminLoginBtn'); btn.disabled = true; btn.textContent = 'MEMPROSES...';
+  const res = await apiFetch('/api/admin/login', { method: 'POST', body: { username, password } });
+  btn.disabled = false; btn.textContent = 'MASUK';
+  if (!res.ok) {
+    $('#adminLoginMsg').textContent = (res.data && res.data.message) || 'Login gagal';
+    return;
+  }
+  const data = res.data && res.data.data;
+  if (!data || !data.token) { $('#adminLoginMsg').textContent = 'Respon tidak valid'; return; }
+  state.adminToken = data.token;
+  localStorage.setItem('adminToken', data.token);
+  $('#adminLogin').classList.add('hidden');
+  $('#adminDashboard').classList.remove('hidden');
+  $('#adminReader').classList.add('hidden');
+  $('#adminDetail').classList.add('hidden');
+  showToast('Selamat datang, ' + (data.admin && data.admin.nama_lengkap || 'Admin'), 'success');
+  loadAdminDashboard();
+}
+
+$('#btnAdminLogout').addEventListener('click', async function() {
+  const ok = await Modal.confirm({
+    icon: '<span class="mi">logout</span>',
+    title: 'LOGOUT ADMIN?',
+    body: 'Kamu akan keluar dari dashboard admin.',
+    buttons: [
+      { label: 'YA, LOGOUT', value: true, style: 'yes' },
+      { label: 'BATAL', value: false, style: 'no' },
+    ]
+  });
+  if (!ok) return;
+  localStorage.removeItem('adminToken');
+  state.adminToken = null;
+  $('#adminLogin').classList.remove('hidden');
+  $('#adminDashboard').classList.add('hidden');
+  $('#adminReader').classList.add('hidden');
+  $('#adminDetail').classList.add('hidden');
+  showToast('Logout admin berhasil', 'info');
+});
+
+async function loadAdminDashboard() {
+  if (!state.adminToken) return;
+  await Promise.all([loadStatistics(), loadBannersAdmin()]);
+}
+
+async function loadStatistics() {
+  const res = await apiFetch('/api/admin/statistics', { token: state.adminToken });
+  if (!res.ok) return;
+  const stats = res.data && res.data.data;
+  if (!stats) return;
+
+  const s = stats.summary || {};
+  const cardsHtml = [
+    '<div class="stat-card accent"><div class="label">Total Siswa</div><div class="value">' + (s.total_students || 0) + '</div></div>',
+    '<div class="stat-card"><div class="label">Sudah Kirim</div><div class="value">' + (s.total_submitted || 0) + '</div></div>',
+    '<div class="stat-card"><div class="label">Belum Kirim</div><div class="value">' + (s.total_not_submitted || 0) + '</div></div>',
+    '<div class="stat-card accent"><div class="label">Kirim Rate</div><div class="value">' + (s.submission_rate || 0) + '%</div></div>',
+  ].join('');
+  $('#statCards').innerHTML = cardsHtml;
+
+  const cats = [
+    { key: 'futsal', label: 'FUTSAL' },
+    { key: 'noc', label: 'NOC' },
+    { key: 'esport_ml', label: 'ESPORT ML' },
+    { key: 'watersocks', label: 'WATERSOCK' },
+  ];
+  const ratingLabels = ['1 - Sangat Kurang', '2 - Kurang', '3 - Baik', '4 - Sangat Baik'];
+
+  let chartHtml = '';
+  cats.forEach(function(c) {
+    const data = stats[c.key] || {};
+    const r = data.rating || {};
+    const total = data.total || 0;
+    chartHtml += '<div class="category-block">';
+    chartHtml += '<h4>' + c.label + ' — TOTAL: ' + total + ' (AVG: ' + (data.average || 0) + ')</h4>';
+    for (let i = 1; i <= 4; i++) {
+      const count = r[String(i)] || 0;
+      const pct = total > 0 ? (count / total * 100) : 0;
+      chartHtml += '<div class="chart-row">';
+      chartHtml += '<div class="chart-label">' + ratingLabels[i-1] + '</div>';
+      chartHtml += '<div class="chart-bar"><div class="chart-bar-fill r' + i + '" style="width:' + pct + '%">' + (pct >= 10 ? pct.toFixed(0) + '%' : '') + '</div></div>';
+      chartHtml += '<div class="chart-count">' + count + '</div>';
+      chartHtml += '</div>';
+    }
+    chartHtml += '</div>';
+  });
+  $('#chartContainer').innerHTML = chartHtml;
+}
+
+async function loadBannersAdmin() {
+  const res = await apiFetch('/api/admin/banners/all', { token: state.adminToken });
+  let banners = [];
+  if (res.ok && res.data && res.data.data && res.data.data.banners) banners = res.data.data.banners;
+  else {
+    const pubRes = await apiFetch('/api/banners');
+    if (pubRes.ok && pubRes.data && pubRes.data.data) banners = pubRes.data.data.banners || [];
+  }
+
+  let html = '';
+  if (banners.length === 0) {
+    html = '<div style="padding:24px;text-align:center;border:3px dashed #ccc;color:#888;font-family:\'JetBrains Mono\',monospace;font-size:13px;">Belum ada banner. Klik TAMBAH BANNER BARU di atas.</div>';
+  } else {
+    banners.forEach(function(b, idx) {
+      const hasImage = !!b.image_url;
+      const previewStyle = hasImage ? 'background-image:url(' + BASE_API + b.image_url + ');' : '';
+      const previewText = hasImage ? '' : 'Belum ada gambar';
+      const isActive = b.active === 1 || b.active === true;
+      html += '<div class="banner-slot">';
+      html += '<div class="banner-slot-header">';
+      html += '<div class="banner-slot-title">BANNER ' + (idx + 1) + ' <span style="color:#888;font-size:10px;font-weight:400;">(ID ' + b.id + ')</span></div>';
+      html += '</div>';
+      html += '<div class="banner-preview' + (hasImage ? ' has-image' : '') + '" style="' + previewStyle + '">' + previewText + '</div>';
+      html += '<div class="banner-actions">';
+      html += '<label class="banner-upload-label" for="bannerFile' + b.id + '"><span class="mi">upload</span> UPLOAD</label>';
+      html += '<label class="banner-active-label' + (isActive ? ' active' : '') + '" data-banner-id="' + b.id + '" data-active="' + (isActive ? '1' : '0') + '"><span class="mi">' + (isActive ? 'visibility' : 'visibility_off') + '</span> ' + (isActive ? 'AKTIF' : 'NONAKTIF') + '</label>';
+      html += '<label class="banner-delete-label' + (hasImage ? '' : ' disabled') + '" data-banner-id="' + b.id + '"><span class="mi">delete</span> HAPUS</label>';
+      html += '</div>';
+      html += '<input type="file" id="bannerFile' + b.id + '" accept="image/*" data-banner-id="' + b.id + '">';
+      html += '</div>';
+    });
+  }
+  $('#bannerSlots').innerHTML = html;
+
+  $$('#bannerSlots input[type="file"]').forEach(function(input) {
+    input.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const id = parseInt(input.dataset.bannerId, 10);
+      uploadBanner(id, file);
+      input.value = '';
+    });
+  });
+  $$('#bannerSlots .banner-delete-label:not(.disabled)').forEach(function(label) {
+    label.addEventListener('click', function() {
+      deleteBanner(parseInt(label.dataset.bannerId, 10));
+    });
+  });
+  $$('#bannerSlots .banner-active-label').forEach(function(label) {
+    label.addEventListener('click', function() {
+      const id = parseInt(label.dataset.bannerId, 10);
+      const curActive = label.dataset.active === '1';
+      toggleBannerActive(id, !curActive);
+    });
+  });
+}
+
+$('#btnAddBanner').addEventListener('click', async function() {
+  Sound.click();
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.onchange = function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    uploadNewBanner(file);
+  };
+  input.click();
+});
+
+async function uploadNewBanner(file) {
+  if (file.size > 100 * 1024 * 1024) { showToast('Gambar maksimal 100MB', 'error'); return; }
+  showToast('Membuat banner baru...', 'info');
+  const reader = new FileReader();
+  reader.onload = async function(e) {
+    const dataUrl = e.target.result;
+    try {
+      const res = await apiFetch('/api/admin/banners/upload', {
+        method: 'POST', token: state.adminToken, body: { id: 'new', data: dataUrl }
+      });
+      if (!res.ok) {
+        if (res.status === 413) showToast('Gambar terlalu besar (max 100MB)', 'error');
+        else showToast('Upload gagal: ' + ((res.data && res.data.message) || 'unknown'), 'error');
+        return;
+      }
+      showToast('✓ Banner baru ditambahkan!', 'success');
+      loadBannersAdmin();
+      loadBanners();
+    } catch (err) {
+      showToast('Upload gagal: ' + (err.message || 'error'), 'error');
+    }
+  };
+  reader.onerror = function() { showToast('Gagal membaca file', 'error'); };
+  reader.readAsDataURL(file);
+}
+
+async function uploadBanner(id, file) {
+  if (file.size > 100 * 1024 * 1024) { showToast('Gambar maksimal 100MB', 'error'); return; }
+  const sizeMB = (file.size / 1024 / 1024).toFixed(2);
+  showToast('Mengupload banner (' + sizeMB + 'MB)...', 'info');
+  const reader = new FileReader();
+  reader.onload = async function(e) {
+    const dataUrl = e.target.result;
+    try {
+      const res = await apiFetch('/api/admin/banners/upload', {
+        method: 'POST', token: state.adminToken, body: { id: id, data: dataUrl }
+      });
+      if (!res.ok) {
+        if (res.status === 413) showToast('Gambar terlalu besar (max 100MB)', 'error');
+        else showToast('Upload gagal: ' + ((res.data && res.data.message) || 'unknown'), 'error');
+        return;
+      }
+      showToast('✓ Banner berhasil diupload!', 'success');
+      loadBannersAdmin();
+      loadBanners();
+    } catch (err) {
+      showToast('Upload gagal: ' + (err.message || 'error'), 'error');
+    }
+  };
+  reader.onerror = function() { showToast('Gagal membaca file', 'error'); };
+  reader.readAsDataURL(file);
+}
+
+async function deleteBanner(id) {
+  const ok = await Modal.danger({
+    icon: '<span class="mi">delete</span>',
+    title: 'HAPUS BANNER?',
+    body: 'Banner ini akan dihapus permanen dari server.',
+    buttons: [
+      { label: 'YA, HAPUS', value: true, style: 'danger' },
+      { label: 'BATAL', value: false, style: 'no' },
+    ]
+  });
+  if (!ok) return;
+  const res = await apiFetch('/api/admin/banners/delete', {
+    method: 'POST', token: state.adminToken, body: { id: id }
+  });
+  if (!res.ok) { showToast('Gagal hapus: ' + ((res.data && res.data.message) || 'unknown'), 'error'); return; }
+  showToast('✓ Banner dihapus', 'success');
+  loadBannersAdmin();
+  loadBanners();
+}
+
+async function toggleBannerActive(id, active) {
+  const res = await apiFetch('/api/admin/banners/' + id, {
+    method: 'PUT', token: state.adminToken, body: { active: active }
+  });
+  if (!res.ok) { showToast('Gagal update', 'error'); return; }
+  showToast('✓ Banner ' + (active ? 'aktif' : 'nonaktif'), 'success');
+  loadBannersAdmin();
+  loadBanners();
+}
+
+$('#btnDeleteAllBanners').addEventListener('click', async function() {
+  const ok = await Modal.danger({
+    icon: '<span class="mi">warning</span>',
+    title: 'HAPUS SEMUA BANNER?',
+    body: 'Semua gambar banner akan dihapus permanen.',
+    buttons: [
+      { label: 'YA, HAPUS SEMUA', value: true, style: 'danger' },
+      { label: 'BATAL', value: false, style: 'no' },
+    ]
+  });
+  if (!ok) return;
+  const res = await apiFetch('/api/admin/banners/delete-all', { method: 'POST', token: state.adminToken });
+  if (!res.ok) { showToast('Gagal hapus: ' + ((res.data && res.data.message) || 'unknown'), 'error'); return; }
+  showToast('✓ Semua banner dihapus', 'success');
+  loadBannersAdmin();
+  loadBanners();
+});
+
+$('#btnRefresh').addEventListener('click', function() { loadAdminDashboard(); showToast('Data di-refresh', 'info'); });
+
+$('#btnResetAsp').addEventListener('click', async function() {
+  const ok1 = await Modal.danger({
+    icon: '<span class="mi">warning</span>',
+    title: 'RESET SEMUA MASUKAN?',
+    body: 'Semua masukan siswa akan <b>DIHAPUS PERMANEN</b>.<br><br>Tindakan ini tidak bisa dibatalkan!'
+  });
+  if (!ok1) return;
+  const ok2 = await Modal.danger({
+    icon: '<span class="mi">delete</span>',
+    title: 'KONFIRMASI TERAKHIR',
+    body: 'Yakin 100%? Semua masukan akan hilang selamanya.',
+    buttons: [
+      { label: 'YA, HAPUS SEMUA', value: true, style: 'danger' },
+      { label: 'BATAL', value: false, style: 'no' },
+    ]
+  });
+  if (!ok2) return;
+  const res = await apiFetch('/api/admin/reset-aspirations', { method: 'POST', token: state.adminToken });
+  if (!res.ok) { showToast('Gagal reset: ' + ((res.data && res.data.message) || 'unknown'), 'error'); return; }
+  showToast('✓ ' + (res.data.data.deleted || 0) + ' masukan dihapus!', 'success');
+  loadAdminDashboard();
+});
+
+$('#btnResetSess').addEventListener('click', async function() {
+  const ok = await Modal.confirm({
+    icon: '<span class="mi">logout</span>',
+    title: 'LOGOUT SEMUA SISWA?',
+    body: 'Semua siswa harus login ulang untuk mengirim masukan.',
+    buttons: [
+      { label: 'YA, LOGOUT SEMUA', value: true, style: 'yes' },
+      { label: 'BATAL', value: false, style: 'no' },
+    ]
+  });
+  if (!ok) return;
+  const res = await apiFetch('/api/admin/reset-sessions', { method: 'POST', token: state.adminToken });
+  if (!res.ok) { showToast('Gagal reset sesi', 'error'); return; }
+  showToast('✓ Semua sesi siswa direset', 'success');
+});
+
+$('#btnExport').addEventListener('click', async function() {
+  showToast('Menyiapkan CSV...', 'info');
+  try {
+    const res = await fetch(BASE_API + '/api/admin/export', {
+      headers: { Authorization: 'Bearer ' + state.adminToken }
+    });
+    if (!res.ok) { showToast('Gagal download CSV', 'error'); return; }
+    const blob = await res.blob();
+    const objUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = objUrl;
+    a.download = 'craftopia-masukan-' + Date.now() + '.csv';
+    a.click();
+    URL.revokeObjectURL(objUrl);
+    showToast('✓ CSV berhasil didownload', 'success');
+  } catch (e) { showToast('Gagal: ' + (e.message || 'error'), 'error'); }
+});
+
+$('#btnReader').addEventListener('click', function() {
+  $('#adminDashboard').classList.add('hidden');
+  $('#adminReader').classList.remove('hidden');
+  $('#adminDetail').classList.add('hidden');
+  loadReaderList();
+});
+$('#btnBackToAdmin').addEventListener('click', function() {
+  $('#adminReader').classList.add('hidden');
+  $('#adminDetail').classList.add('hidden');
+  $('#adminDashboard').classList.remove('hidden');
+});
+$('#readerSearch').addEventListener('input', function(e) {
+  state.readerSearch = e.target.value.trim().toLowerCase();
+  renderReaderList();
+});
+
+async function loadReaderList() {
+  const filter = state.readerFilter;
+  const res = await apiFetch('/api/admin/aspirations-read?filter=' + filter, { token: state.adminToken });
+  if (!res.ok) { showToast('Gagal memuat data', 'error'); return; }
+  state.readerList = (res.data && res.data.data && res.data.data.items) || [];
+
+  const unreadCount = state.readerList.filter(function(x) { return !x.is_read; }).length;
+  const readCount = state.readerList.filter(function(x) { return x.is_read; }).length;
+
+  let tabsHtml = '';
+  tabsHtml += '<button class="reader-tab' + (state.readerFilter === 'unread' ? ' active' : '') + '" data-filter="unread"><span class="mi">mark_email_unread</span> BELUM DIBACA <span class="tab-count">' + (state.readerFilter === 'unread' ? unreadCount : '?') + '</span></button>';
+  tabsHtml += '<button class="reader-tab' + (state.readerFilter === 'read' ? ' active' : '') + '" data-filter="read"><span class="mi">mark_email_read</span> SUDAH DIBACA <span class="tab-count">' + (state.readerFilter === 'read' ? readCount : '?') + '</span></button>';
+  tabsHtml += '<button class="reader-tab' + (state.readerFilter === 'all' ? ' active' : '') + '" data-filter="all"><span class="mi">list</span> SEMUA <span class="tab-count">' + (state.readerFilter === 'all' ? state.readerList.length : '?') + '</span></button>';
+  $('#readerTabs').innerHTML = tabsHtml;
+
+  $$('#readerTabs .reader-tab').forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      state.readerFilter = tab.dataset.filter;
+      loadReaderList();
+    });
+  });
+  renderReaderList();
+}
+
+function renderReaderList() {
+  const list = $('#readerList');
+  let items = state.readerList;
+  if (state.readerSearch) {
+    items = items.filter(function(x) {
+      return (x.nama || '').toLowerCase().indexOf(state.readerSearch) >= 0 ||
+             (x.rombel || '').toLowerCase().indexOf(state.readerSearch) >= 0;
+    });
+  }
+  if (items.length === 0) {
+    list.innerHTML = '<div class="reader-empty"><span class="mi">inbox</span>' + (state.readerFilter === 'unread' ? 'Semua masukan sudah dibaca!' : 'Belum ada data masukan') + '</div>';
+    return;
+  }
+  let html = '';
+  items.forEach(function(item) {
+    const isRead = !!item.is_read;
+    const date = item.submitted_at ? new Date(item.submitted_at + 'Z').toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }) : '-';
+    html += '<div class="reader-item' + (isRead ? ' read' : '') + '" data-id="' + item.id + '">';
+    html += '<div class="avatar"><span class="mi">' + (isRead ? 'check' : 'edit_note') + '</span></div>';
+    html += '<div class="info">';
+    html += '<div class="name">' + (item.nama || '') + '</div>';
+    html += '<div class="meta"><span class="mi">school</span>' + (item.rombel || '') + ' • ' + date + '</div>';
+    html += '</div>';
+    html += '<div class="badge">' + (isRead ? 'DIBACA' : 'BARU') + '</div>';
+    html += '</div>';
+  });
+  list.innerHTML = html;
+  $$('.reader-item').forEach(function(el) {
+    el.addEventListener('click', function() {
+      const id = parseInt(el.dataset.id, 10);
+      showAspirationDetail(id);
+    });
+  });
+}
+
+async function showAspirationDetail(id) {
+  const item = state.readerList.find(function(x) { return x.id === id; });
+  if (!item) return;
+  const ratingNames = { 1: 'SANGAT KURANG', 2: 'KURANG', 3: 'BAIK', 4: 'SANGAT BAIK' };
+  const ratingStars = { 1: '★☆☆☆', 2: '★★☆☆', 3: '★★★☆', 4: '★★★★' };
+  const date = item.submitted_at ? new Date(item.submitted_at + 'Z').toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' }) : '-';
+
+  let html = '';
+  html += '<div class="detail-header-block">';
+  html += '<div class="detail-header-avatar"><span class="mi">person</span></div>';
+  html += '<div class="detail-name">' + (item.nama || '') + '</div>';
+  html += '<div class="detail-rombel"><span class="mi">school</span> KELAS ' + (item.rombel || '') + '</div>';
+  html += '<div class="detail-date"><span class="mi">schedule</span>' + date + '</div>';
+  html += '</div>';
+
+  const cats = [
+    { key: 'futsal', label: 'FUTSAL PUTRA/PUTRI', icon: 'sports_soccer', cls: 'futsal' },
+    { key: 'noc', label: 'NOC — NEBLOG OF CHAMPIONS', icon: 'psychology', cls: 'noc' },
+    { key: 'esport_ml', label: 'ESPORT MOBILE LEGENDS', icon: 'sports_esports', cls: 'esport' },
+    { key: 'watersocks', label: 'WATERSOCK\'S', icon: 'water_drop', cls: 'watersocks' },
+  ];
+  cats.forEach(function(c) {
+    const r = item[c.key + '_rating'] || 0;
+    const m = item[c.key + '_masukan'] || '';
+    html += '<div class="detail-cat">';
+    html += '<div class="detail-cat-head">';
+    html += '<div class="detail-cat-icon ' + c.cls + '"><span class="mi">' + c.icon + '</span></div>';
+    html += '<div class="detail-cat-title">' + c.label + '</div>';
+    html += '</div>';
+    html += '<div class="detail-cat-body">';
+    html += '<div class="detail-rating-block">';
+    html += '<div class="detail-stars">' + (ratingStars[r] || '☆☆☆☆') + '</div>';
+    html += '<div class="detail-rating-text">' + (ratingNames[r] || '-') + '</div>';
+    html += '<div class="detail-rating-num">(' + r + '/4)</div>';
+    html += '</div>';
+    html += '<div class="detail-masukan-label"><span class="mi">chat</span> MASUKAN:</div>';
+    if (m && m.trim()) html += '<div class="detail-masukan">' + escapeHtml(m) + '</div>';
+    else html += '<div class="detail-masukan empty">Tidak ada masukan untuk lomba ini</div>';
+    html += '</div>';
+    html += '</div>';
+  });
+
+  html += '<div class="detail-cat">';
+  html += '<div class="detail-cat-head">';
+  html += '<div class="detail-cat-icon apresiasi"><span class="mi">favorite</span></div>';
+  html += '<div class="detail-cat-title">APRESIASI UNTUK PANITIA</div>';
+  html += '</div>';
+  html += '<div class="detail-cat-body">';
+  html += '<div class="detail-masukan-label"><span class="mi">chat</span> PESAN:</div>';
+  if (item.apresiasi && item.apresiasi.trim()) html += '<div class="detail-masukan">' + escapeHtml(item.apresiasi) + '</div>';
+  else html += '<div class="detail-masukan empty">Tidak ada apresiasi</div>';
+  html += '</div>';
+  html += '</div>';
+
+  html += '<div class="detail-actions">';
+  if (!item.is_read) html += '<button class="btn-mc btn-gold" id="btnMarkRead"><span class="mi">check_circle</span> OKE, UDAH DIBACA</button>';
+  else html += '<div class="detail-read-badge"><span class="mi">check_circle</span> SUDAH DIBACA</div>';
+  html += '<button class="btn-mc btn-stone" id="btnBackToList"><span class="mi">arrow_back</span> KEMBALI</button>';
+  html += '</div>';
+
+  $('#detailContent').innerHTML = html;
+  $('#adminReader').classList.add('hidden');
+  $('#adminDetail').classList.remove('hidden');
+  window.scrollTo(0, 0);
+
+  const markBtn = $('#btnMarkRead');
+  if (markBtn) {
+    markBtn.addEventListener('click', async function() {
+      Sound.click();
+      const res = await apiFetch('/api/admin/aspirations/' + id + '/read', { method: 'POST', token: state.adminToken });
+      if (!res.ok) { showToast('Gagal menandai', 'error'); return; }
+      showToast('✓ Ditandai sudah dibaca', 'success');
+      item.is_read = 1;
+      $('#adminDetail').classList.add('hidden');
+      $('#adminReader').classList.remove('hidden');
+      loadReaderList();
+    });
+  }
+  $('#btnBackToList').addEventListener('click', function() {
+    $('#adminDetail').classList.add('hidden');
+    $('#adminReader').classList.remove('hidden');
+  });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, function(c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+async function init() {
+  loadBanners();
+  const savedToken = localStorage.getItem('studentToken');
+  if (savedToken) {
+    state.studentToken = savedToken;
+    const res = await apiFetch('/api/students/session', { token: savedToken });
+    if (res.ok && res.data && res.data.data && res.data.data.student) {
+      state.selectedStudent = res.data.data.student;
+      searchInput.value = state.selectedStudent.nama;
+      $('#rombelDisplay').value = state.selectedStudent.rombel;
+      loginBtn.disabled = false;
+      await checkSubmissionStatus();
+    } else {
+      localStorage.removeItem('studentToken');
+      state.studentToken = null;
+    }
+  }
+}
+init();
+</script>
+</body>
+</html>
